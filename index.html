@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProjectU — 게임 모음</title>
+<meta name="description" content="AI가 만드는 작은 1인칭 웹 게임 모음: 택배 왔습니다!, 정전">
+<style>
+/* 첫 화면: 게임 고르기. 따뜻한 종이색 바탕 + 게임마다 색이 다른 카드 */
+:root{--bg:#f6f1e7;--card:#fffdf8;--text:#2b2118;--muted:#6f604f;--line:#e6dccb;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,"Malgun Gothic",sans-serif}
+main{max-width:980px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:30px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,20,.12)}
+.card:focus-visible{outline:3px solid var(--btn);outline-offset:3px}
+.thumb{aspect-ratio:16/9;background:#d9d2c4 center/cover no-repeat}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.title{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:21px;font-weight:700;margin:0}
+.tag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--tagbg);color:var(--tagfg)}
+.desc{color:var(--muted);margin:0;flex:1}
+.play{align-self:flex-start;margin-top:6px;padding:8px 18px;border-radius:9px;background:var(--btn);color:#fff;font-weight:700}
+.apt{--tagbg:#ffe4cf;--tagfg:#8f3f0c;--btn:#d4621c}
+.blk{--tagbg:#dfe3ea;--tagfg:#2c3444;--btn:#2c3444}
+footer{margin-top:40px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:inherit;padding:4px 0}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>ProjectU 게임 모음</h1>
+  <p class="lead">AI가 만드는 작은 1인칭 게임들. PC에서 마우스와 키보드로 즐겨 주세요 (크롬·엣지 권장).</p>
+  <div class="grid">
+    <a class="card apt" href="./apartment/">
+      <div class="thumb" style="background-image:url(img/apartment.jpg)" role="img" aria-label="무지개 맨션 1층 로비, 우편실 창구의 비둘기 우편실장"></div>
+      <div class="body">
+        <h2 class="title">택배 왔습니다! <span class="tag">새 게임 · 4단계</span></h2>
+        <p class="desc">50층 무지개 맨션의 배달부가 되어 보세요. 비둘기 우편실장에게 택배를 받아 엘리베이터와 계단으로 588세대를 돌며 문을 두드립니다. 주민들은… 조금 이상해요. 말을 잘 고르면 친해지고, 말실수하면 화난 주민이 쫓아와요. 복도엔 관리비 유령과 택배 상자 괴물도 돌아다니니 상점에서 손전등·전기충격기를 사서 버텨 보세요. 가끔 나오는 이상현상 층에서는 게시판과 초인종으로 공략법을 알아내 격파하거나 도망가세요. 진행 상황은 브라우저에 저장돼요.</p>
+        <span class="play">플레이</span>
+      </div>
+    </a>
+    <a class="card blk" href="./blackout/">
+      <div class="thumb" style="background-image:url(img/blackout.jpg)" role="img" aria-label="달빛과 작은 등불만 켜진 할머니 집 침실"></div>
+      <div class="body">
+        <h2 class="title">정전 <span class="tag">공포</span></h2>
+        <p class="desc">폭풍우 치는 밤, 정전된 할머니 집. 손전등에 의지해 퓨즈 세 개를 찾아 탈출하세요. 빛이 닿는 동안에만 멈추는 무언가가 있습니다. 헤드폰을 권합니다.</p>
+        <span class="play">플레이</span>
+      </div>
+    </a>
+  </div>
+  <footer><a href="./status/">작업 현황</a><a href="./tests/">테스트 영상</a><a href="./credits.html">자료 출처</a></footer>
+</main>
+</body>
+</html>
