@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기획 툴 — 부품(인스펙터) 시안</title>
+<title>기획 툴 — Inspector 시안</title>
 <style>
   :root { --bg:#f6f1e7; --panel:#fffaf0; --ink:#2f261c; --muted:#8a7a66; --line:#e2d6c0; --accent:#c8642a; --chip:#efe5d2; --field:#fff;
     --c-in:#3b6ea5; --c-fx:#c8642a; --c-snd:#1f8a8a; --c-item:#8a4fa3; --c-rule:#7a7064; --c-game:#9a6a00; }
@@ -14,9 +14,6 @@
   .top { padding:14px 18px 6px; max-width:1100px; margin:0 auto; }
   .top h1 { font-size:18px; margin:0 0 4px; }
   .top p { margin:2px 0; color:var(--muted); font-size:13px; }
-  .compare { display:flex; gap:10px; flex-wrap:wrap; margin:10px 0 4px; }
-  .compare div { flex:1; min-width:260px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:var(--panel); font-size:13px; }
-  .compare b { display:block; margin-bottom:2px; }
   .wrap { display:grid; grid-template-columns:200px 1fr; gap:14px; max-width:1100px; margin:8px auto 40px; padding:0 18px; }
   @media (max-width:760px) { .wrap { grid-template-columns:1fr; } }
   .side { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:6px; align-self:start; }
@@ -29,13 +26,11 @@
   .head h2 { margin:0; font-size:18px; }
   .head .id { color:var(--muted); font-size:12px; font-family:ui-monospace, Consolas, monospace; }
   .pill { display:inline-block; font-size:11px; padding:1px 8px; border-radius:20px; background:var(--chip); color:var(--muted); margin-left:6px; vertical-align:2px; }
-  /* 고정 묶음 (기본·구하기·가방) */
-  .grp > .gh { display:flex; align-items:center; gap:6px; padding:6px 2px; font-weight:700; font-size:13px; cursor:pointer; color:var(--ink); }
+  .grp > .gh { display:flex; align-items:center; gap:6px; padding:6px 2px; font-weight:700; font-size:13px; cursor:pointer; }
   .grp > .gh .ar, .comp .ar { width:12px; color:var(--muted); font-size:11px; transition:transform .12s; }
   .closed > .gh .ar, .comp.closed .ar { transform:rotate(-90deg); }
   .closed > .bd { display:none; }
   .grp > .bd { padding:0 0 6px 18px; }
-  /* 부품 */
   .parts-h { display:flex; align-items:center; gap:8px; margin:14px 0 6px; padding-top:10px; border-top:1px solid var(--line); }
   .parts-h b { font-size:14px; }
   .parts-h .n { color:var(--muted); font-size:12px; }
@@ -51,7 +46,7 @@
   .comp > .hd .dots { color:var(--muted); padding:0 2px; }
   .comp > .bd { padding:4px 12px 10px 20px; }
   .sub { font-size:11px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin:9px 0 1px; padding-bottom:2px; border-bottom:1px solid var(--line); }
-  .row { display:grid; grid-template-columns:168px 1fr; align-items:center; gap:10px; min-height:31px; }
+  .row { display:grid; grid-template-columns:180px 1fr; align-items:center; gap:10px; min-height:31px; }
   .row > label { color:var(--muted); font-size:13px; display:flex; gap:4px; align-items:center; }
   .row > label .q { font-size:11px; border:1px solid var(--line); border-radius:50%; width:15px; height:15px; display:inline-grid; place-items:center; cursor:help; }
   .num { justify-self:start; align-items:stretch; display:inline-flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:var(--field); }
@@ -66,69 +61,66 @@
   .cata.open { display:block; }
   .cata input.t { margin-bottom:6px; }
   .cata .cg { display:flex; gap:6px; flex-wrap:wrap; align-items:baseline; margin:4px 0; }
-  .cata .cg b { font-size:11px; color:var(--c); width:46px; flex:none; }
+  .cata .cg b { font-size:11px; color:var(--c); width:74px; flex:none; }
   .cata .cg span { font-size:12.5px; border:1px solid var(--line); border-radius:6px; padding:1px 8px; background:var(--bg); }
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>기획 툴 — 「부품」(인스펙터) 시안</h1>
-  <p>모양만 본 시안입니다. 실제 툴이 아니고 값은 지금 표에 있는 값을 옮겼습니다. 부품 머리를 누르면 접히고, 「＋ 부품 더하기」를 누르면 고를 수 있는 부품 목록이 열립니다.</p>
-  <div class="compare">
-    <div><b>지금</b>「사용」·「동작」 글 칸(사용 방식·횟수·효과…)과 「동작 상세」 규칙(언제 → 조건 → 실행, 문장)이 같은 것을 두 번 적고, 규칙 하나에 범위·대상·효과·소리·글이 한 줄로 이어져 있습니다.</div>
-    <div><b>시안</b>글 칸과 규칙을 없애고 <strong>부품</strong> 하나에 모읍니다. 부품마다 이름·종류 색이 있는 머리와 「이름표 │ 값(단위)」 칸이 있고, 칸 설명은 ⓘ 에만 둡니다. 저장하면 툴이 부품을 지금의 규칙으로 바꿔 넣으므로 게임 코드는 그대로입니다.</div>
-  </div>
+  <h1>기획 툴 — Inspector 시안 (2판: 이름표를 영어 표준어로)</h1>
+  <p>모양만 본 시안입니다(실제 툴 아님). 값은 지금 아이템·오브젝트 표의 값입니다. Component 머리를 누르면 접히고, Add Component 를 누르면 고를 수 있는 Component 목록이 열립니다.</p>
+  <p>지금 표의 「사용」·「동작」 글 칸과 「⚙ 동작 규칙」을 없애고 Component 로 모읍니다. 저장하면 툴이 Component 를 지금 게임이 읽는 규칙 데이터(<code>logic</code>)로 바꿔 넣으므로 게임 코드는 그대로입니다.</p>
 </div>
 <div class="wrap">
   <div class="side">
-    <h4>아이템</h4><button data-p="stun" class="on">⚡ 전기충격기</button><button data-p="flash">🔦 손전등</button>
-    <h4>오브젝트</h4><button data-p="door">🚪 집 문</button>
+    <h4>Items</h4><button data-p="stun" class="on">⚡ 전기충격기</button><button data-p="flash">🔦 손전등</button>
+    <h4>Objects</h4><button data-p="door">🚪 집 문</button>
   </div>
   <div class="insp" id="insp"></div>
 </div>
 <script>
 // 칸: ['sub', 제목] · ['num', 이름표, 값, 단위, ⓘ] · ['sel', 이름표, 값, ⓘ] · ['chk', 이름표, 켜짐, ⓘ] · ['txt', 이름표, 글, ⓘ] · ['ref', 이름표, 이름, 그림, ⓘ]
-const CAT = { in:['입력','--c-in'], fx:['효과','--c-fx'], snd:['소리·글','--c-snd'], item:['아이템','--c-item'], rule:['규칙','--c-rule'], game:['게임','--c-game'] };
+const CAT = { in:['Input','--c-in'], fx:['Effect','--c-fx'], snd:['SFX · Message','--c-snd'], item:['Item','--c-item'], rule:['Rule','--c-rule'], game:['Game Flow','--c-game'] };
 const PAGES = {
-  stun: { icon:'⚡', name:'전기충격기', id:'stun', table:'아이템', state:'확정',
+  stun: { icon:'⚡', name:'전기충격기', id:'stun', table:'Item', state:'확정',
     groups: [
-      ['기본', [['txt','이름','전기충격기'], ['sel','타입','아이템'], ['sel','3D 모델','전기충격기 (stun)'], ['txt','설명','가까이 온 적대 NPC를 잠깐 멈춘다.']]],
-      ['구하기', [['num','가격',120,'골드'], ['sel','획득처','상점']]],
-      ['가방', [['chk','겹쳐 담기',false], ['num','최대 개수',9,'개']]] ],
+      ['General', [['txt','Name','전기충격기'], ['sel','Type','Item'], ['sel','Model (3D)','stun'], ['txt','Description','가까이 온 적대 NPC를 잠깐 멈춘다.']]],
+      ['Shop', [['num','Price',120,'gold'], ['sel','Source','Shop']]],
+      ['Inventory', [['chk','Stackable',false], ['num','Max Stack',9,'개']]] ],
     parts: [
-      { ic:'🎮', nm:'사용', cat:'in', sum:'단축키 · 0.7초', rows:[ ['sel','쓰는 법','단축키 (1~5)','가방에 넣고 숫자 키로 쓴다'], ['num','쿨다운',0.7,'초','한 번 쓰고 다시 쓸 수 있을 때까지'] ] },
-      { ic:'🔋', nm:'충전', cat:'item', sum:'3번', rows:[ ['num','처음 충전',3,'번'], ['num','한 번에 씀',1,'번'], ['chk','빗나가도 씀',false,'끄면 맞았을 때만 줄어든다'],
-        ['sub','다 떨어졌을 때'], ['txt','화면 글','전기충격기 충전이 다 떨어졌다! 상점에서 충전하자.'], ['num','글 시간',2.5,'초'] ] },
-      { ic:'💥', nm:'범위 공격', cat:'fx', sum:'앞쪽 2.8m · 55° · 기절 4.5초', rows:[
-        ['sub','범위'], ['sel','모양','앞쪽 부채꼴'], ['num','거리',2.8,'m'], ['num','좌우 각도',55,'°','가운데에서 한쪽으로'],
-        ['sub','대상'], ['sel','누구','적대 NPC'], ['sel','고르기','가장 가까운 하나'],
-        ['sub','효과'], ['sel','종류','기절 (멈춤)'], ['num','시간',4.5,'초'], ['sel','화면 효과','전기 번쩍'], ['sel','맞을 때 소리','찌릿 (맞은 NPC 쪽)'] ] },
-      { ic:'💨', nm:'빗나갔을 때', cat:'snd', sum:'찌릿 · 글 1.8초', rows:[ ['sel','화면 효과','전기 번쩍'], ['sel','소리','찌릿'], ['txt','화면 글','허공에 찌릿! (적대 NPC가 가까이 와야 한다)'], ['num','글 시간',1.8,'초'] ] },
-      { ic:'📋', nm:'게시판 규칙', cat:'rule', sum:'「전기충격기」', rows:[ ['sel','행동 이름','전기충격기','게시판이 금지한 행동이면 벌을 받는다'], ['sel','어기면','벌금 유령'] ] } ] },
-  flash: { icon:'🔦', name:'손전등', id:'flashlight', table:'아이템', state:'확정',
+      { ic:'🎮', nm:'Use', cat:'in', sum:'Hotkey · Cooldown 0.7s', rows:[ ['sel','Input','Hotkey (1–5)','가방에 넣고 숫자 키로 쓴다'], ['num','Cooldown',0.7,'s','한 번 쓴 뒤 다시 쓸 수 있을 때까지'] ] },
+      { ic:'🔋', nm:'Charges', cat:'item', sum:'3', rows:[ ['num','Start Charges',3,'회'], ['num','Cost per Use',1,'회'], ['chk','Cost on Miss',false,'끄면 맞았을 때만 줄어든다'],
+        ['sub','WHEN EMPTY'], ['txt','Message','전기충격기 충전이 다 떨어졌다! 상점에서 충전하자.'], ['num','Message Duration',2.5,'s'] ] },
+      { ic:'💥', nm:'Area Attack', cat:'fx', sum:'Cone 2.8m · 55° · Stun 4.5s', rows:[
+        ['sub','AREA'], ['sel','Shape','Cone (front)'], ['num','Range',2.8,'m'], ['num','Half Angle',55,'°','가운데에서 한쪽으로'],
+        ['sub','TARGET'], ['sel','Target','Hostile NPC'], ['sel','Pick','Nearest 1'],
+        ['sub','HIT'], ['sel','Effect','Stun'], ['num','Duration',4.5,'s'], ['sel','VFX','전기 번쩍 (zap flash)'], ['sel','Hit SFX','찌릿 (zap) — NPC 위치에서'] ] },
+      { ic:'💨', nm:'On Miss', cat:'snd', sum:'SFX zap · Message 1.8s', rows:[ ['sel','VFX','전기 번쩍 (zap flash)'], ['sel','SFX','찌릿 (zap)'], ['txt','Message','허공에 찌릿! (적대 NPC가 가까이 와야 한다)'], ['num','Message Duration',1.8,'s'] ] },
+      { ic:'📋', nm:'Notice Board Rule', cat:'rule', sum:'Action 「전기충격기」', rows:[ ['sel','Board Action','전기충격기','층 게시판이 이 행동을 금지하면 Penalty'], ['sel','Penalty','벌금 유령 (fine ghost)'] ] } ] },
+  flash: { icon:'🔦', name:'손전등', id:'flashlight', table:'Item', state:'확정',
     groups: [
-      ['기본', [['txt','이름','손전등'], ['sel','타입','아이템'], ['sel','3D 모델','손전등 (flashlight)'], ['txt','설명','불 꺼진 층에선 필수. 유령은 눈부신 걸 질색한다.']]],
-      ['구하기', [['num','가격',60,'골드'], ['sel','획득처','상점']]],
-      ['가방', [['chk','겹쳐 담기',false], ['num','최대 개수',1,'개']]] ],
+      ['General', [['txt','Name','손전등'], ['sel','Type','Item'], ['sel','Model (3D)','flashlight'], ['txt','Description','불 꺼진 층에선 필수. 유령은 눈부신 걸 질색한다.']]],
+      ['Shop', [['num','Price',60,'gold'], ['sel','Source','Shop']]],
+      ['Inventory', [['chk','Stackable',false], ['num','Max Stack',1,'개']]] ],
     parts: [
-      { ic:'🎮', nm:'사용', cat:'in', sum:'단축키 · 켜고 끄기', rows:[ ['sel','쓰는 법','단축키 (1~5)'], ['sel','누르면','빛 켜고 끄기'], ['chk','가방에서 없어지면 꺼짐',true] ] },
-      { ic:'🔊', nm:'소리', cat:'snd', sum:'딸깍', rows:[ ['sel','소리','딸깍'], ['sel','언제','켜고 끌 때'] ] },
-      { ic:'📋', nm:'게시판 규칙', cat:'rule', sum:'「손전등 켜기」 · 켤 때만', rows:[ ['sel','행동 이름','손전등 켜기'], ['sel','언제','켤 때만','끌 때는 검사하지 않는다'], ['sel','어기면','벌금 유령'] ] },
-      { ic:'🔗', nm:'쓰는 곳 (자동)', cat:'game', sum:'NPC 표 약점 「빛」', rows:[ ['ref','빛에 약한 NPC','유령 외 — NPC 표의 약점 칸','👻','이 아이템이 아니라 NPC 표에서 정한다'], ['ref','등장 층','정전 층 · 안개 층','🗺'] ] } ] },
-  door: { icon:'🚪', name:'집 문', id:'unit-door', table:'오브젝트', state:'초안',
+      { ic:'🎮', nm:'Use', cat:'in', sum:'Hotkey · Toggle Light', rows:[ ['sel','Input','Hotkey (1–5)'], ['sel','On Use','Toggle Light'], ['chk','Turn Off When Removed',true,'가방에서 없어지면 꺼진다'] ] },
+      { ic:'🔊', nm:'SFX', cat:'snd', sum:'딸깍 (click)', rows:[ ['sel','Clip','딸깍 (click)'], ['sel','Play On','Toggle'] ] },
+      { ic:'📋', nm:'Notice Board Rule', cat:'rule', sum:'Action 「손전등 켜기」 · On only', rows:[ ['sel','Board Action','손전등 켜기'], ['sel','Check On','Turn On only','끌 때는 검사하지 않는다'], ['sel','Penalty','벌금 유령 (fine ghost)'] ] },
+      { ic:'🔗', nm:'References (read-only)', cat:'game', sum:'NPC Weakness: Light', rows:[ ['ref','Weak NPCs','NPC 표 Weakness = Light (유령 …)','👻','이 아이템이 아니라 NPC 표에서 정한다'], ['ref','Floors','정전 층 · 안개 층','🗺'] ] } ] },
+  door: { icon:'🚪', name:'집 문', id:'unit-door', table:'Object', state:'초안',
     groups: [
-      ['기본', [['txt','이름','집 문'], ['sel','종류','상호작용 오브젝트'], ['sel','위치','층마다 12집'], ['sel','3D 모델','집 문 (unit-door)'], ['txt','설명','노크하면 주민이 나와 택배를 받는다.']]] ],
+      ['General', [['txt','Name','집 문'], ['sel','Type','Interactable'], ['sel','Placement','12 per floor'], ['sel','Model (3D)','unit-door'], ['txt','Description','노크하면 주민이 나와 택배를 받는다.']]] ],
     parts: [
-      { ic:'✋', nm:'상호작용', cat:'in', sum:'E · 2.4m', rows:[ ['sel','키','E'], ['num','닿는 거리',2.4,'m'], ['txt','안내 글','{호수} 노크하기','{호수} 는 게임이 채운다'], ['chk','다른 문이 대답 기다리면 막기',true] ] },
-      { ic:'🔊', nm:'노크', cat:'snd', sum:'16m · 대답까지 1초', rows:[ ['sel','소리','노크'], ['num','들리는 거리',16,'m'], ['chk','NPC가 듣고 옴',true], ['txt','화면 글','똑똑똑'], ['num','글 시간',1.1,'초'],
-        ['sub','대답'], ['num','대답까지',1,'초'], ['num','이만큼 떠나면 대답 없음',5,'m'] ] },
-      { ic:'🏠', nm:'주민 대답', cat:'game', sum:'빈집 · 쫓길 때 · 택배 없을 때', rows:[
-        ['sub','빈집'], ['sel','하는 일','부재중 안내문 · 우편 투입구'],
-        ['sub','쫓기는 중'], ['chk','친하면 숨겨 줌',true], ['num','친함 기준 호감도',3,'이상'], ['num','숨겨 주기',1,'번 / 배달 묶음'], ['txt','안 친하면 글','(문 너머에서) 뒤, 뒤에 그거! 지금은 문 못 열어요!'],
-        ['sub','주민이 복도에 나와 있음'], ['txt','화면 글','(대답이 없다... 그 집 사람은 지금 복도에 나와 있다)'],
-        ['sub','배달할 택배 없음'], ['num','부재 대사 확률',20,'%'], ['ref','대사','부재 대사 묶음','💬'] ] },
-      { ic:'📋', nm:'게시판 규칙', cat:'rule', sum:'「노크」', rows:[ ['sel','행동 이름','노크'], ['sel','어기면','벌금 유령'] ] },
-      { ic:'🌀', nm:'층 연동', cat:'game', sum:'메아리 층', rows:[ ['chk','메아리 층: 메아리도 두드림',true] ] } ] }
+      { ic:'✋', nm:'Interact', cat:'in', sum:'E · Reach 2.4m', rows:[ ['sel','Key','E'], ['num','Reach',2.4,'m'], ['txt','Prompt','{호수} 노크하기','{호수} 는 게임이 채운다'], ['chk','Block While Other Door Waits',true,'다른 문이 노크 대답을 기다리는 동안 E 가 안 먹힌다'] ] },
+      { ic:'🔊', nm:'Knock', cat:'snd', sum:'Hearing 16m · Answer 1s', rows:[ ['sel','SFX','노크 (knock)'], ['num','Hearing Range',16,'m','이 거리 안의 NPC가 소리를 듣는다'], ['chk','Alerts NPCs',true], ['txt','Message','똑똑똑'], ['num','Message Duration',1.1,'s'],
+        ['sub','ANSWER'], ['num','Answer Delay',1,'s'], ['num','Cancel Distance',5,'m','이만큼 떠나면 대답하지 않는다'] ] },
+      { ic:'🏠', nm:'Resident Answer', cat:'game', sum:'Vacant · Chased · No Parcel', rows:[
+        ['sub','VACANT'], ['sel','Action','Absence Notice + Mail Slot'],
+        ['sub','WHILE CHASED'], ['chk','Friend Hides Player',true], ['num','Friend Bond',3,'이상'], ['num','Hides per Delivery Run',1,'회'], ['txt','Message (not friend)','(문 너머에서) 뒤, 뒤에 그거! 지금은 문 못 열어요!'],
+        ['sub','RESIDENT IN HALLWAY'], ['txt','Message','(대답이 없다... 그 집 사람은 지금 복도에 나와 있다)'],
+        ['sub','NO PARCEL'], ['num','Absence Line Chance',20,'%'], ['ref','Lines','부재 대사 묶음','💬'] ] },
+      { ic:'📋', nm:'Notice Board Rule', cat:'rule', sum:'Action 「노크」', rows:[ ['sel','Board Action','노크'], ['sel','Penalty','벌금 유령 (fine ghost)'] ] },
+      { ic:'🌀', nm:'Floor Hook', cat:'game', sum:'Echo Floor', rows:[ ['chk','Echo Floor: Echo Knocks Too',true,'메아리 층에서 메아리도 이 문을 두드린다'] ] } ] }
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const q = h => h ? ` <span class="q" title="${esc(h)}">i</span>` : '';
@@ -141,19 +133,19 @@ function row(r) {
   else if (k === 'chk') v = `<span><input type="checkbox"${r[2] ? ' checked' : ''}></span>`;
   else if (k === 'txt') v = `<input class="t" value="${esc(r[2])}">`;
   else if (k === 'ref') v = `<span><span class="ref"><i>${r[3]}</i>${esc(r[2])}</span></span>`;
-  const hint = k === 'num' ? r[4] : k === 'ref' ? r[4] : r[3];
+  const hint = k === 'num' || k === 'ref' ? r[4] : r[3];
   return `<div class="row"><label>${esc(l)}${q(typeof hint === 'string' ? hint : '')}</label>${v}</div>`;
 }
-const CATA = [['in','상호작용(E) · 사용(단축키) · 던지기 · 줍기 · 가까이 오면 · 밟으면 · 시간마다'], ['fx','범위 공격 · 꾀기(가짜 소포) · 빛 · NPC에게 효과 · 배달부 효과(빠르기·숨기) · 화면 효과'],
-  ['item','충전·횟수 · 지니면 효과 · NPC에게 주기'], ['snd','소리 · 화면 글 · 말풍선'], ['rule','게시판 규칙 · 상태(열림/닫힘) · 퀘스트 · 변수'], ['game','주민 대답 · 상점 · 층 연동 · 직접 규칙(고급)']];
+const CATA = [['in','Interact (E) · Use (Hotkey) · Throw · Pick Up · Proximity · Step On · Timer'], ['fx','Area Attack · Lure · Light · NPC Effect · Player Buff · VFX'],
+  ['item','Charges · Passive (while carried) · Give to NPC'], ['snd','SFX · Message · Speech Bubble'], ['rule','Notice Board Rule · State · Quest · Variable'], ['game','Resident Answer · Shop · Floor Hook · Custom Rules (advanced)']];
 function show(id) {
   const p = PAGES[id];
   let h = `<div class="head"><div class="thumb">${p.icon}</div><div><h2>${esc(p.name)}<span class="pill">${p.table}</span><span class="pill">${p.state}</span></h2><div class="id">${p.id}</div></div></div>`;
   for (const [g, rows] of p.groups) h += `<div class="grp"><div class="gh"><span class="ar">▼</span>${g}</div><div class="bd">${rows.map(row).join('')}</div></div>`;
-  h += `<div class="parts-h"><b>기능 부품</b><span class="n">${p.parts.length}개 · 위에서부터</span><button class="add">＋ 부품 더하기</button></div>`;
-  h += `<div class="cata"><input class="t" placeholder="부품 찾기…">${CATA.map(([c, t]) => `<div class="cg" style="--c:var(${CAT[c][1]})"><b>${CAT[c][0]}</b>${t.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>`;
-  for (const c of p.parts) h += `<div class="comp" style="--c:var(${CAT[c.cat][1]})"><div class="hd"><span class="ar">▼</span><input type="checkbox" checked title="켜고 끄기"><span class="ic">${c.ic}</span><span class="nm">${esc(c.nm)}</span><span class="cat">${CAT[c.cat][0]}</span><span class="sum">${esc(c.sum)}</span><span class="dots" title="위로·아래로·지우기">⋮</span></div><div class="bd">${c.rows.map(row).join('')}</div></div>`;
-  h += `<p class="note">ⓘ 에 마우스를 올리면 칸 설명이 나옵니다. 부품으로 안 되는 특이한 동작은 「직접 규칙(고급)」 부품 하나에 지금 편집기를 접어 둡니다.</p>`;
+  h += `<div class="parts-h"><b>Components</b><span class="n">${p.parts.length} · 위에서부터 실행</span><button class="add">＋ Add Component</button></div>`;
+  h += `<div class="cata"><input class="t" placeholder="Search…">${CATA.map(([c, t]) => `<div class="cg" style="--c:var(${CAT[c][1]})"><b>${CAT[c][0]}</b>${t.split(' · ').map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>`;
+  for (const c of p.parts) h += `<div class="comp" style="--c:var(${CAT[c.cat][1]})"><div class="hd"><span class="ar">▼</span><input type="checkbox" checked title="Enabled"><span class="ic">${c.ic}</span><span class="nm">${esc(c.nm)}</span><span class="cat">${CAT[c.cat][0]}</span><span class="sum">${esc(c.sum)}</span><span class="dots" title="Move Up · Move Down · Remove">⋮</span></div><div class="bd">${c.rows.map(row).join('')}</div></div>`;
+  h += `<p class="note">ⓘ 에 마우스를 올리면 칸 설명. Component 로 안 되는 특이한 동작은 Custom Rules (advanced) Component 하나에 지금 규칙 편집기를 접어 둔다.</p>`;
   const el = document.getElementById('insp'); el.innerHTML = h;
   el.querySelectorAll('.grp > .gh').forEach(x => x.onclick = () => x.parentElement.classList.toggle('closed'));
   el.querySelectorAll('.comp > .hd').forEach(x => x.onclick = e => { if (e.target.tagName !== 'INPUT') x.parentElement.classList.toggle('closed'); });
