@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>「택배 왔습니다!」 로비·일반 층 더 으스스하게 — 시안</title>
+<title>「택배 왔습니다!」 로비·일반 층 더 으스스하게</title>
 <style>
 /* VOICE: 짧은 시안 보고. IDEA: 같은 자리 전·후를 끌어서 비교. LAYOUT: 시안에 넣은 것 → 일반 층 3쌍 → 로비 2쌍 → 무료 에셋 조사 → 장단점 → 고를 것. */
 :root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8;--accent:#4f8cff}
@@ -11,6 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Mal
 main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
 h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
 h2{font-size:20px;margin:34px 0 10px}
+h3{font-size:17px;margin:26px 0 8px;color:var(--sub)}
 .sub{color:var(--sub);margin:0 0 20px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 nav a,.btn{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);font-size:15px}
@@ -39,10 +40,40 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
 </style></head>
 <body><main>
 <nav><a href="../../">게임 목록</a><a href="../../status/">작업 현황</a><a href="../realism/">지난 그래픽 보고 (12-11)</a></nav>
-<h1>로비·일반 층 더 으스스하게 — 시안</h1>
-<p class="sub">2026-12-12 · Unity 편집기에서 <b>사진만 찍어 본 시안</b>이에요. 게임에는 아직 안 넣었어요. 사진 위를 좌우로 끌면 <b>전</b>(왼쪽)과 <b>후</b>(오른쪽)를 비교할 수 있어요.</p>
+<h1>로비·일반 층 더 으스스하게</h1>
+<p class="sub">2026-12-13 · ②(시안대로 + 로비 등 줄이고 다시 굽기)로 <b>게임에 넣었어요</b>. 웹 게임에는 「배포해줘」 하면 올라가요. 사진 위를 좌우로 끌면 왼쪽과 오른쪽을 비교할 수 있어요.</p>
 
-<h2>시안에 넣은 것 (돈 드는 것 없음)</h2>
+<h2>게임에 넣은 모습 (12-13, 조명 다시 구움)</h2>
+<p class="muted">아래가 실제 게임 장면이에요(편집기에서 찍음). 그 밑의 「시안」 사진은 고르기 전에 찍은 것이에요.</p>
+<figure>
+  <div class="cmp"><img src="img/floor_e-before.jpg" alt="전: 예전 게임"><img class="after" src="img/floor_e-game.jpg" alt="지금: 바랜 미색 벽의 어둑한 복도, 넘어진 의자"><span class="tag b">예전</span><span class="tag a">지금</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="예전과 지금 경계">
+  <figcaption><b>일반 층 동쪽</b> — 시안과 거의 같은 밝기.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/floor_s-before.jpg" alt="전: 예전 게임"><img class="after" src="img/floor_s-game.jpg" alt="지금: 어둑한 복도, 문 앞 우산과 쓰레기봉투"><span class="tag b">예전</span><span class="tag a">지금</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="예전과 지금 경계">
+  <figcaption><b>일반 층 남쪽</b></figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/floor_n-before.jpg" alt="전: 예전 게임"><img class="after" src="img/floor_n-game.jpg" alt="지금: 가까운 등이 꺼져 깜깜한 복도"><span class="tag b">예전</span><span class="tag a">지금</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="예전과 지금 경계">
+  <figcaption><b>일반 층 북쪽</b> — 꺼진 등 자리라 가장 어두워요.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/lobby_a-before.jpg" alt="전: 예전 게임"><img class="after" src="img/lobby_a-game.jpg" alt="지금: 어두워진 로비, 상자 더미와 검붉은 카펫"><span class="tag b">예전</span><span class="tag a">지금</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="예전과 지금 경계">
+  <figcaption><b>로비 입구</b> — 등 11개 중 3개만 꺼진 등.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/lobby_b-before.jpg" alt="전: 예전 게임"><img class="after" src="img/lobby_b-game.jpg" alt="지금: 어둑한 로비 안쪽 복도"><span class="tag b">예전</span><span class="tag a">지금</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="예전과 지금 경계">
+  <figcaption><b>로비 안쪽 복도</b></figcaption>
+</figure>
+
+<h2>고르기 전 시안 (12-12)</h2>
+
+<h3>시안에 넣은 것 (돈 드는 것 없음)</h3>
 <ul>
 <li><b>조명</b> — 일반 층을 미리 구워 둔 「어둑」 조명 묶음으로 바꿨어요. 등 몇 개가 꺼져서 빛 웅덩이 사이가 깜깜해요. 새로 굽지 않았어요.</li>
 <li><b>Post-processing (화면 효과)</b> — 채도를 더 빼고 대비·가장자리 어둡게(Vignette)·필름 입자를 올렸어요. 그늘엔 형광등 낀 초록빛이 돌고, 복도 끝 어둠이 더 가까이 와요.</li>
@@ -50,7 +81,7 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
 <li><b>소품</b> — 문 앞 살림살이(쓰레기봉투·상자·장화·쌓인 신문·우산)를 늘렸어요. 무료 모델로 <b>벽을 보고 선 휠체어</b>·넘어진 의자·버린 TV·젖은 바닥 표지를 더했어요. 모델은 Poly Haven(CC0 — 출처를 안 적어도 되는 무료 자료)이에요.</li>
 </ul>
 
-<h2>일반 층 (7층)</h2>
+<h3>일반 층 (7층)</h3>
 <figure>
   <div class="cmp"><img src="img/floor_e-before.jpg" alt="전: 민트색 벽의 밝은 복도"><img class="after" src="img/floor_e-after.jpg" alt="후: 바랜 미색 벽에 어둑한 복도, 바닥에 넘어진 의자"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
   <input type="range" min="0" max="100" value="50" aria-label="동쪽 복도 전·후 비교 위치">
@@ -67,7 +98,7 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
   <figcaption><b>북쪽 복도</b> — 가까운 등이 꺼져 있어요. 멀리 등 아래에 휠체어. <b>여기는 너무 어두울 수 있어요</b> — 밝기는 값 하나로 맞춰요.</figcaption>
 </figure>
 
-<h2>로비</h2>
+<h3>로비</h3>
 <figure>
   <div class="cmp"><img src="img/lobby_a-before.jpg" alt="전: 빨간 카펫이 깔린 밝은 로비"><img class="after" src="img/lobby_a-after.jpg" alt="후: 어두워진 로비, 검붉은 카펫"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
   <input type="range" min="0" max="100" value="50" aria-label="로비 현관 쪽 전·후 비교 위치">
@@ -93,10 +124,8 @@ input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
 </ul>
 
 <div class="ask">
-<p><b>고를 것</b></p>
-<p>① 이 시안대로 일반 층·로비에 넣기 (조명 다시 굽기 없이)</p>
-<p>② ① + 로비 등을 줄이고 다시 굽기 (약 11분 더)</p>
-<p>③ 더 어둡게 / 더 밝게 / 다른 방향 — 말씀해 주세요</p>
+<p><b>정한 것: ②</b> — 시안대로 넣고 로비 등을 줄여 다시 구웠어요(12-13).</p>
+<p class="muted">첫 굽기는 칠이 어두워진 만큼 튀는 빛도 줄어 로비 안쪽이 거의 깜깜했어요. 등 세기와 굽기 값을 고쳐 한 번 더 구워 시안 밝기에 맞췄어요.</p>
 </div>
 <p class="muted">자료 출처: <a href="../../credits.html" style="color:inherit">출처 페이지</a></p>
 </main>
