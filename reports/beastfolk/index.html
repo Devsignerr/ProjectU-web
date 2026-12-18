@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「택배 왔습니다!」 수인 주민 첫 모델 — 여우 귀 주민</title>
+<style>
+/* VOICE: 짧은 결과 보고. LAYOUT: 한눈에 → 모습 → 표정 → 복도 → 장단점 → 정할 것. */
+:root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8;--accent:#4f8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:34px 0 10px}
+.sub{color:var(--sub);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+nav a{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);font-size:15px}
+nav a:hover,nav a:focus-visible{border-color:var(--accent);outline:none}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tile .k{color:var(--sub);font-size:14px}.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.tile .d{color:var(--sub);font-size:13px}
+figure{margin:0 0 26px}
+figure img{width:100%;border-radius:12px;display:block;background:#000}
+figcaption{color:var(--sub);font-size:15px;margin-top:6px}
+figcaption b{color:var(--ink)}
+.ask{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px}
+.ask p{margin:6px 0}
+.muted{color:var(--sub);font-size:14px}
+</style></head>
+<body><main>
+<nav><a href="../../">게임 목록</a><a href="../../status/">작업 현황</a><a href="../realism/">지난 보고 (사실적인 사람 — 거절)</a></nav>
+<h1>수인 주민 첫 모델 — 여우 귀 주민</h1>
+<p class="sub">2026-12-11 · Blender(무료 3D 프로그램)를 코드로 돌려 처음부터 직접 만들었어요. 귀여운 얼굴에 4~5등신, 동물 귀·꼬리가 달린 주민이에요. <b>아직 게임에는 안 넣었어요</b> — 복도 사진은 Unity 편집기에서 이 주민을 세워 놓고 찍은 것.</p>
+
+<div class="tiles">
+  <div class="tile"><div class="k">몸 비율</div><div class="v">4.4등신</div><div class="d">머리가 큰 귀여운 비율</div></div>
+  <div class="tile"><div class="k">삼각형 수</div><div class="v">약 1.65만</div><div class="d">예전 사람 주민 약 6천</div></div>
+  <div class="tile"><div class="k">표정</div><div class="v">10개</div><div class="d">깜빡임·웃음·눈 크게·입 벌림…</div></div>
+  <div class="tile"><div class="k">그림</div><div class="v">2장</div><div class="d">색·반들거림 1장 + 요철 1장</div></div>
+</div>
+
+<h2>모습</h2>
+<figure><img src="img/turn.jpg" alt="여우 귀 주민 앞·옆 모습: 주황 머리, 여우 귀, 민트색 헐렁한 후드티, 남색 반바지, 긴 양말, 털 슬리퍼, 큰 여우 꼬리"><figcaption><b>앞·옆</b> — 주황 단발에 여우 귀, 소매가 손을 덮는 헐렁한 후드티(주머니·끈), 긴 양말, 털 슬리퍼, 끝이 흰 큰 꼬리. 눈동자는 여우처럼 세로로 길어요.</figcaption></figure>
+
+<h2>표정 — 귀엽다가 기분 나쁘게</h2>
+<figure><img src="img/faces.jpg" alt="왼쪽부터 평소 표정, 눈 감음, 빤히 볼 때의 너무 넓은 웃음"><figcaption><b>평소 · 깜빡임 · 빤히 볼 때</b> — 평소엔 살짝 웃는 얼굴. 배달부를 빤히 보는 동안 몇 초에 걸쳐 눈이 커지고 웃음이 너무 넓어져요(지금 게임의 표정 장치를 그대로 씀).</figcaption></figure>
+
+<h2>7층 복도에 세워 보기</h2>
+<figure><img src="img/corr.jpg" alt="어둑한 7층 복도에 여우 귀 주민 둘이 서 있고 걸어온다"><figcaption><b>복도</b> — 한 명은 서 있고 한 명은 걸어와요. 동작은 지금 사람 주민의 녹화 동작을 그대로 씌웠어요.</figcaption></figure>
+<figure><img src="img/close.jpg" alt="가까이 선 여우 귀 주민이 고개를 돌려 이쪽을 본다"><figcaption><b>가까이</b> — 지나가면 고개를 끝까지 돌려 쳐다봐요.</figcaption></figure>
+<figure><img src="img/stare.jpg" alt="여우 귀 주민의 얼굴 가까이: 커진 눈, 너무 넓은 웃음"><figcaption><b>빤히 쳐다볼 때</b> (게임 화면 효과·조명 그대로).</figcaption></figure>
+
+<h2>장점과 단점</h2>
+<ul>
+<li><b>장점</b> — 동물·옷·머리 모양을 마음대로 정할 수 있어요(사거나 받아 오면 있는 것만). 비용 0. 뼈대·표정 이름을 지금 게임에 맞춰 만들어서 걷기·쳐다보기·표정 코드를 그대로 써요. 만드는 코드가 남으니 다음 주민은 귀·꼬리·옷만 바꿔 더 빨리 만들어요.</li>
+<li><b>단점</b> — 사람이 손으로 깎은 모델보다는 덜 섬세해요(머리카락이 판 느낌, 손가락 뭉툭). 지금 동작은 어른 사람의 녹화라 아이 같은 몸에 걸음걸이가 조금 어른스러워요. 동물 그대로 선 모습(머리가 동물인 주민)은 몸 모양이 달라 따로 만들어야 해요. 한 명 만드는 데 몇 시간.</li>
+</ul>
+
+<div class="ask">
+<p><b>정해 주세요</b></p>
+<p>① 이 느낌으로 계속 갈까요? (고칠 점 — 얼굴·머리·옷·키 — 이 있으면 말로)</p>
+<p>② 다음 주민: 어떤 동물로 몇 명? (예: 고양이 귀 아저씨, 토끼 귀 할머니, 너구리, 곰처럼 동물 그대로 선 모습…)</p>
+<p>③ 게임에 넣는 건 몇 명 만든 뒤 한 번에 — 그때 사실적인 사람 주민을 빼고 장면 다시 짓기·조명 굽기를 해요.</p>
+</div>
+<p class="muted">만든 방법: Blender 4.5를 화면 없이 돌리는 코드(도형 → 다듬기 → 옷·머리카락 → 얼굴 그림 → 색 굽기 → 뼈대 → 표정)로 만들어 Unity로 옮겼어요. 아무 모델도 받아 오지 않았어요.</p>
+</main></body></html>

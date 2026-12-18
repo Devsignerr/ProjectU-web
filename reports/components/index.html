@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component 목록 — 「택배 왔습니다!」 설계안</title>
+<style>
+  :root { --bg:#f6f1e7; --panel:#fffaf0; --ink:#2f261c; --muted:#8a7a66; --line:#e2d6c0; --accent:#c8642a; --chip:#efe5d2;
+    --c-obj:#1f8a8a; --c-item:#3b6ea5; --c-fx:#c8642a; --c-snd:#2e7d4f; --c-rule:#7a7064; --c-sys:#9a6a00; --c-design:#8a4fa3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1d1915; --panel:#27221c; --ink:#efe6d6; --muted:#a59682; --line:#3b332a; --accent:#e0823f; --chip:#352e25;
+    --c-obj:#5fd4cf; --c-item:#7fb0e6; --c-fx:#e0823f; --c-snd:#6fcf97; --c-rule:#a59682; --c-sys:#e6b450; --c-design:#c99be0; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui, "Malgun Gothic", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:1150px; margin:0 auto; padding:16px 18px 60px; }
+  h1 { font-size:20px; margin:0 0 4px; } h2 { font-size:17px; margin:26px 0 8px; } h3 { font-size:14px; margin:16px 0 6px; color:var(--c); }
+  p, li { color:var(--ink); } .mut { color:var(--muted); font-size:13px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+  .flow { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0; }
+  .flow span { border:1px solid var(--line); border-radius:8px; padding:4px 10px; background:var(--panel); }
+  .flow b { color:var(--muted); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(330px, 1fr)); gap:10px; }
+  .comp { border:1px solid var(--line); border-left:5px solid var(--c); border-radius:9px; background:var(--panel); padding:8px 12px; }
+  .comp .n { font-weight:700; font-size:14.5px; }
+  .comp .d { color:var(--muted); font-size:12.5px; margin:1px 0 5px; }
+  .comp .props { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
+  .comp .props span { font-size:12px; background:var(--chip); border-radius:5px; padding:1px 7px; }
+  .comp .used { font-size:12px; color:var(--muted); }
+  .comp .used b { color:var(--c); }
+  table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:6px 10px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13px; }
+  th { background:var(--chip); font-size:12px; color:var(--muted); }
+  td.nm { white-space:nowrap; font-weight:600; }
+  td.nm small { display:block; font-weight:400; color:var(--muted); }
+  .pc { display:inline-block; margin:1px 3px 2px 0; border:1px solid var(--c); border-radius:6px; padding:0 7px; font-size:12.5px; background:var(--bg); }
+  .pc b { color:var(--c); font-weight:700; }
+  .pc i { font-style:normal; color:var(--muted); }
+  .tag { font-size:11px; border-radius:20px; padding:0 7px; background:var(--chip); color:var(--muted); margin-left:4px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; } @media (max-width:760px) { .two { grid-template-columns:1fr; } }
+  ul { margin:4px 0; padding-left:20px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Component 목록 — 설계안 (2026-12-12, B: 게임에도 Component 마다 C# 클래스)</h1>
+<p class="mut">아이템·오브젝트를 「재사용 Component 의 조합」으로. 같은 Component 를 여러 곳이 쓰고, Component 를 고치면 쓰는 곳 전부가 바뀝니다. 값은 지금 게임·기획 툴에 있는 값입니다. 확정 전 설계안입니다.</p>
+
+<h2>어떻게 도는가</h2>
+<div class="box">
+  <div class="flow"><span>Event (이벤트)<br><small class="mut">On Interact · On Use · On Land · While Carried · On Give · Timer …</small></span><b>→</b>
+    <span>① Guard (막기) Component 먼저<br><small class="mut">Use Block · Consumable(충전 없음) · Lock … 하나라도 막으면 그 안내만 하고 끝</small></span><b>→</b>
+    <span>② 나머지 Component 를 목록 순서대로<br><small class="mut">각자 자기 When (언제) 가 맞으면 실행</small></span></div>
+  <ul>
+    <li>Component 마다 <b>C# 클래스 하나</b>(게임) = <b>기획 툴 Inspector 의 Component 하나</b>(칸·기본값이 같다). 표의 줄은 <code>components: [{ type, …값 }]</code> 목록.</li>
+    <li>효과를 내는 Component(Sound Emitter · Message · Area Effect · Player Effect · Light · Board Check · Floor Clear)는 <b>When (언제)</b> 칸이 있어 어느 Event 에 반응할지 고릅니다.</li>
+    <li>안쪽 동작(소리 내기·NPC 기절·배달부 효과 …)은 구조 개편 1~5단계에서 만든 코드를 그대로 다시 씁니다. 예전 규칙 편집기는 <b>Custom Rules (직접 규칙)</b> Component 로 남겨, 정말 한 곳에서만 쓰는 연결에만 씁니다.</li>
+  </ul>
+</div>
+
+<h2>Component 목록 <span class="mut" id="cnt"></span></h2>
+<div id="cats"></div>
+
+<h2>아이템 — 조합</h2>
+<table id="items"><thead><tr><th>아이템</th><th>Components</th></tr></thead><tbody></tbody></table>
+<h2>오브젝트 — 조합</h2>
+<table id="objects"><thead><tr><th>오브젝트</th><th>Components</th></tr></thead><tbody></tbody></table>
+
+<h2>장점 · 단점 · 순서</h2>
+<div class="two">
+  <div class="box"><b>장점</b><ul>
+    <li>새 아이템·오브젝트 = 있는 Component 를 골라 값만 넣기 (예: 새 층 격파 장치 = Interactable + Floor Clear).</li>
+    <li>Floor Clear 를 고치면 격파 장치 11종이 같이 바뀐다.</li>
+    <li>게임 코드와 툴이 1:1 — 툴에서 보이는 칸이 곧 C# 클래스의 값.</li></ul></div>
+  <div class="box"><b>단점</b><ul>
+    <li>게임 쪽 오브젝트·아이템 코드(구조 개편 2·3단계)를 Component 로 다시 짠다 — 큼. 빌드·배포 필요.</li>
+    <li>지금 규칙 105개를 Component 로 옮기며 동작이 조금 달라질 수 있다 → 옮긴 뒤 「테스트해줘」로 확인 권장.</li>
+    <li>Planned Behavior (구현 예정) 는 아직 게임이 못 하는 제안 아이템·오브젝트의 자리 — 그 층을 만들 때 진짜 Component 로.</li></ul></div>
+</div>
+<div class="box" style="margin-top:10px"><b>순서 (확정되면)</b><ul>
+  <li>① 게임: Component 바탕 클래스 · Event 보내기(Interactable·ItemUser) · Guard → 실행 순서 · 표 읽기(<code>components</code> 칸).</li>
+  <li>② Component 를 하나씩 C# 으로 — 많이 쓰는 것부터(Interactable · Sound Emitter · Message · Usable · Consumable · Area Effect · Toggle · Floor Clear …).</li>
+  <li>③ 기획 툴: Inspector 가 Component 목록을 그린다(Add Component = 이 목록에서 고르기).</li>
+  <li>④ 규칙 105개 → Component 로 옮기기(남는 것은 Custom Rules) · 예전 규칙 칸 정리 · 문서.</li></ul></div>
+</main>
+<script>
+const CAT = {
+  obj: ['Interaction (상호작용)', '--c-obj'], item: ['Item Use (아이템 쓰기)', '--c-item'], fx: ['Effect (효과)', '--c-fx'],
+  snd: ['Feedback (소리·글)', '--c-snd'], rule: ['Rule (규칙)', '--c-rule'], sys: ['Game System (게임 시스템)', '--c-sys'], design: ['Design (기획용)', '--c-design'] };
+// [id, 이름, 분류, 하는 일, 칸]
+const COMPS = [
+  ['interactable', 'Interactable (상호작용)', 'obj', 'E 로 누르는 물건. 모든 Interact Event 의 시작', ['Key (키)', 'Reach (닿는 거리) m', 'Prompt (안내 글)', 'Hold Time (누르고 있기) s', 'Limit (횟수 제한)']],
+  ['toggle', 'Toggle (두 상태 전환)', 'obj', '열림/닫힘처럼 두 상태를 오간다. On Open · On Close Event 를 낸다', ['State A / B (상태 이름)', 'Prompt A / B (안내 글)', 'SFX A / B (효과음)', 'Hearing Range (들리는 거리) m', 'Auto Return (저절로 돌아감) s', 'Only If Player Away (배달부가 떠나 있으면) m']],
+  ['lock', 'Lock (잠금)', 'obj', '잠겨 있으면 Interact 를 막고 안내. 아이템으로 따기 · NPC 가 다시 잠그기', ['Locked Message (잠김 안내)', 'Locked SFX (잠김 소리)', 'Unlock Item (따는 아이템)', 'Unlock Time (따는 시간) s', 'Relock NPC (다시 잠그는 NPC)', 'Relock Range (거리) m', 'Relock Interval (간격) s']],
+  ['receiver', 'Item Receiver (아이템 받기)', 'obj', '정한 아이템을 대고 쓰면 받아서 On Item Received Event', ['Item (아이템)', 'Count (개수)', 'Prompt (안내 글)', 'Missing Message (없을 때 안내)']],
+  ['trap', 'Trap Zone (밟으면 효과)', 'obj', '밟는 자리. 누가·어떻게 밟으면 Event', ['Who (누가)', 'Movement (움직임)', 'Radius (반경) m', 'Only Chasing NPC (쫓던 NPC 만)']],
+  ['hide', 'Hide Spot (숨는 곳)', 'obj', '들어가 숨기·나오기. 보는 앞에서 숨으면 잡힘', ['Enter / Exit Prompt (안내 글)', 'Enter / Exit SFX (효과음)', 'Hearing Range (들리는 거리) m', 'Enter Message (숨을 때 글)', 'Caught If Seen (보면 잡힘)', 'Caught Delay (잡히기까지) s', 'Caught SFX (잡힐 때 소리)']],
+  ['usable', 'Usable (쓰기)', 'item', '아이템을 쓰는 법. 모든 On Use Event 의 시작', ['Input (쓰는 법: 단축키·던지기·내려놓기·입기)', 'Cooldown (재사용 대기) s']],
+  ['useblock', 'Use Block (사용 막기)', 'item', 'Guard — 이럴 땐 못 쓴다 + 안내', ['Block When (막는 때: 로비·움직이는 엘리베이터·벽에서 멂 …)', 'Range (거리) m', 'Message (안내 글)']],
+  ['consumable', 'Consumable (소모·충전)', 'item', 'Guard — 다 떨어지면 막기. 쓰면 줄기', ['Uses (사용 횟수 · 2 이상 = 충전식)', 'Cost per Use (한 번에 씀)', 'Cost on Miss (빗나가도 씀)', 'Empty Message (다 떨어짐 안내)']],
+  ['throwable', 'Throwable (던지기)', 'item', '바라보는 쪽으로 던짐. 떨어지면 On Land Event', ['Throw Distance (던지는 거리) m', 'Lifetime (남아 있는 시간) s']],
+  ['give', 'Give Target (NPC에게 주기)', 'item', '정한 NPC 에게 주면 효과 (On Give)', ['NPC (받는 NPC)', 'Requires NPC State (NPC 상태 조건)', 'NPC Effect (NPC 효과)', 'Bond Change (호감도 변화)', 'Dialogue Trigger (대화 트리거)']],
+  ['area', 'Area Effect (범위 효과)', 'fx', '범위 안 NPC 에게 효과. 맞음/빗나감', ['When (언제)', 'Shape (모양)', 'Range (거리) m', 'Half Angle (좌우 각도) °', 'Target (대상 NPC)', 'Pick (고르기: 가장 가까운 하나·모두)', 'Effect (기절·눈가림·꾀기·사라짐 …)', 'Duration (시간) s', 'VFX (시각 효과)', 'Hit SFX (맞을 때 소리)', 'Miss Message (빗나감 안내)']],
+  ['player', 'Player Effect (배달부 효과)', 'fx', '배달부에게 효과 (속도·발소리·지치지 않음·1층으로 …)', ['When (언제)', 'Effect (효과)', 'Multiplier (배율)', 'Duration (시간) s']],
+  ['light', 'Light (빛)', 'fx', '빛 켜기·끄기·켜고 끄기', ['When (언제)', 'Mode (켜기·끄기·전환)']],
+  ['clear', 'Floor Clear (층 격파)', 'fx', '공략 성공 — 이 층 위협이 사라짐. 격파 장치 모두가 쓴다', ['When (언제)', 'Requires (조건: 상태·전부 닫힘 …)', 'Event Text (일어나는 일)', 'Once per Floor (층마다 한 번)']],
+  ['random', 'Random Outcome (복불복)', 'fx', '여러 결과 중 확률로 하나', ['Outcomes (결과 목록: Chance % · Player Effect · Gold · Message)']],
+  ['sound', 'Sound Emitter (소리 내기)', 'snd', '효과음 + NPC 가 듣는 소리', ['When (언제)', 'Clip (소리)', 'Hearing Range (들리는 거리) m', 'Alerts NPCs (NPC 가 들음)', 'Lure (그쪽으로 꾐)', 'Interval (간격 — When = Timer) s']],
+  ['message', 'Message (화면 글)', 'snd', '화면에 글 한 줄', ['When (언제)', 'Text (글)', 'Duration (보이는 시간) s']],
+  ['board', 'Board Check (게시판 규칙 검사)', 'rule', '층 게시판이 금지한 행동이면 Penalty (벌칙: 벌금 유령)', ['When (언제)', 'Board Action (검사할 행동)', 'Only Outside Lobby (1층 밖에서만)']],
+  ['ui', 'Open UI (창 열기)', 'sys', '게임 창을 연다', ['Window (창: 상점·자판기·층 버튼·우편실장·가방)']],
+  ['resident', 'Resident Answer (주민 응답)', 'sys', '노크·초인종에 주민이 답하는 흐름 (집 문·인터폰이 같이 씀)', ['Kind (노크·초인종)', 'Answer Delay (대답까지) s', 'Cancel Distance (떠나면 취소) m', 'Shelter If Friend (친하면 숨겨 줌)', 'Friend Bond (친함 기준)', 'Chased / Hallway / Hostile Message (상황별 글)', 'Absence Line Chance (부재 대사 확률) %']],
+  ['letter', 'Bonus Letter (덤 편지)', 'sys', '우편함의 잘못 꽂힌 편지 챙기기', ['Prompt (안내 글)', 'Carrying / Empty Message (상황별 글)']],
+  ['notice', 'Notice Board (게시판)', 'sys', '층 규칙·공지 읽기', ['Lobby Title (1층 제목)', 'Floor Title (층 제목)']],
+  ['elevator', 'Elevator Call (엘리베이터 부르기)', 'sys', '엘리베이터를 이 층으로', []],
+  ['echo', 'Echo Mimic (메아리 따라 하기)', 'sys', '메아리 층에서 메아리가 같은 행동을 따라 함', []],
+  ['planned', 'Planned Behavior (구현 예정)', 'design', '제안 줄 — 아직 게임이 못 하는 동작을 글로. 그 층을 만들 때 진짜 Component 로', ['When (언제)', 'Description (설명)']],
+  ['custom', 'Custom Rules (직접 규칙)', 'design', '한 곳에서만 쓰는 연결 — 예전 규칙 편집기 (유니티의 UnityEvent 자리)', ['Rules (규칙 목록)']],
+];
+// 아이템·오브젝트 조합: [이름, id, 게임에 있음?, [[Component id, 값 요약], …]]
+const ITEMS = [
+  ['손전등', 'flashlight', 1, [['usable', '단축키'], ['light', 'On Use · 전환'], ['sound', 'On Use · 딸깍'], ['board', 'On Light On · 손전등 켜기']]],
+  ['전기충격기', 'stun', 1, [['usable', '단축키 · Cooldown 0.7s'], ['consumable', '충전 3 · 빗나가면 안 씀'], ['area', 'On Use · Cone 2.8m 55° · 적대 가장 가까운 1 · 기절 4.5s · VFX 전기 번쩍'], ['board', 'On Use · 전기충격기']]],
+  ['스피드 신발', 'shoes', 1, [['usable', '입기'], ['player', 'While Carried · 속도 ×1.2'], ['message', 'On Use · 「이미 신고 있다…」']]],
+  ['번개 우유', 'lightning-milk', 1, [['usable', '단축키'], ['consumable', '1'], ['player', 'On Use · 숨 다시 참'], ['player', 'On Use · 지치지 않음 8s'], ['sound', 'On Use · 꿀꺽'], ['message', 'On Use']]],
+  ['가짜 소포', 'decoy', 1, [['usable', '던지기'], ['throwable', '8m'], ['consumable', '1'], ['board', 'On Use · 물건 던지기'], ['sound', 'On Land · 쿵 16m'], ['area', 'On Land · 층 전체 · 적대 모두 · 꾀기']]],
+  ['비둘기 호루라기', 'pigeon-whistle', 1, [['usable', '단축키'], ['useblock', '로비'], ['useblock', '움직이는 엘리베이터'], ['board', 'On Use · 호루라기 불기'], ['consumable', '1'], ['player', 'On Use · 숨은 데서 나옴'], ['player', 'On Use · 1층으로']]],
+  ['꿀물', 'honey', 1, [['usable', '내려놓기'], ['message', 'On Use · 쓰는 법 안내'], ['give', '겨울잠 곰 · 자는 중 · 푹 잠듦'], ['give', '주민 아무나 · 호감도 +2 · 꿀꺽']]],
+  ['살금살금 커피', 'sneak-coffee', 1, [['usable', '단축키'], ['consumable', '1'], ['player', 'On Use · 발소리 ×0.4 60s'], ['sound', 'On Use · 꿀꺽'], ['message', 'On Use']]],
+  ['수상한 우유', 'odd-milk', 1, [['usable', '단축키'], ['consumable', '1'], ['sound', 'On Use · 꿀꺽'], ['random', '기운 30% · 당첨 12G 20% · 딸꾹질 25% · 아무 일 없음 15% · 말하는 우유 10%']]],
+  ['소화기', 'extinguisher', 1, [['usable', '단축키'], ['consumable', '1'], ['area', 'On Use · Cone 4.2m 40° · 적대 모두 · 눈가림 5s · VFX 하얀 분말 · SFX 분사'], ['board', 'On Use · 소화기 뿌리기']]],
+  ['장난감 공', 'toy-ball', 1, [['usable', '던지기'], ['throwable', '9m'], ['board', 'On Use · 물건 던지기'], ['sound', 'On Land · 삑 22m · NPC 가 들음 15m · 꾐']]],
+  ['청진기 (제안)', 'stethoscope', 0, [['usable', '단축키'], ['useblock', '벽·바닥에서 1m 넘게'], ['sound', 'On Use · 바스락'], ['planned', '그 층의 숨은 소리가 들린다']]],
+  ['손거울 (제안)', 'hand-mirror', 0, [['usable', '단축키'], ['planned', '등 뒤 보기 · 뒤집힌 글자 읽기']]],
+  ['넥타이', 'necktie', 0, [['usable', '입기'], ['planned', 'While Carried · 웨이터가 손님으로 대함']]],
+  ['동전', 'coin', 0, [['usable', '단축키'], ['planned', '세탁기의 Item Receiver 가 받는다']]],
+  ['깃발', 'flag', 0, [['usable', '내려놓기'], ['consumable', '1'], ['planned', '꽂은 자리에 표식']]],
+  ['영화표', 'ticket', 0, [['usable', '지니기'], ['planned', 'While Carried · 상영관 입장']]],
+  ['안전요원 호루라기', 'whistle', 0, [['usable', '단축키 · Cooldown 10s'], ['sound', 'On Use · 호루라기 40m'], ['area', 'On Use · 층 전체 · 물속 그림자 · 기절 5s']]],
+  ['야광봉', 'glowstick', 0, [['usable', '던지기'], ['throwable', '8m'], ['consumable', '1'], ['light', 'On Land · 켜기'], ['area', 'On Land · 6m · 박쥐 떼 · 꾀기']]],
+  ['분필', 'chalk', 0, [['usable', '단축키'], ['planned', '벽·바닥에 화살표']]],
+  ['안전 고리', 'harness', 0, [['usable', '단축키'], ['useblock', '난간·기둥에서 1.5m 넘게'], ['planned', '돌풍에 밀리지 않음']]],
+  ['선물 상자', 'gift', 0, [['give', '아무 NPC · 호감도 +1 · 대화 트리거 「선물 받았을 때」']]],
+  ['철사', 'wire', 0, [['planned', '잠기는 문의 Lock 이 받는다 (Unlock Item)']]],
+];
+const OBJECTS = [
+  ['로비 자판기', 'vending', 1, [['interactable', '「자판기 보기」'], ['ui', '자판기']]],
+  ['숨을 곳 (관리용 문)', 'hide-closet', 1, [['interactable', '「{곳}에 숨기」·「나오기」'], ['hide', '숨을 때 방화문 닫힘 10m · 보면 2s 뒤 잡힘 · 쾅 18m']]],
+  ['인터폰', 'intercom', 1, [['interactable', '「{호수} 초인종 누르기 (조용히)」'], ['sound', 'On Interact · 딩동 5m'], ['message', 'On Interact · 딩동~'], ['resident', '초인종 · 대답까지 1.5s · 5m 떠나면 취소 · 딸깍']]],
+  ['우편함', 'mailbox', 1, [['interactable', '「우편함 살펴보기」'], ['letter', '']]],
+  ['게시판', 'board', 1, [['interactable', '「게시판 읽기」'], ['notice', '']]],
+  ['젖은 바닥', 'wet-floor', 1, [['trap', '배달부 · 뛰면 · 1.3m'], ['player', 'On Step · 미끄러짐'], ['trap', 'NPC · 쫓던 NPC 만'], ['area', 'On Step · 1.3m · 적대 · 기절 3s']]],
+  ['집 문', 'unit-door', 1, [['interactable', '「{호수} 노크하기」'], ['sound', 'On Interact · 노크 16m · NPC 가 들음'], ['message', 'On Interact · 똑똑똑'], ['board', 'On Interact · 노크'], ['echo', ''], ['resident', '노크 · 대답까지 1s · 5m · 친하면 숨겨 줌 · 부재 대사 20%']]],
+  ['상점 창구', 'shop-window', 1, [['interactable', '「상점주인 부르기」'], ['toggle', '닫힘/열림 · 가게 종 · 방화문 닫힘'], ['ui', '상점']]],
+  ['우편실 창구', 'mail-window', 1, [['interactable', '「우편실장에게 말 걸기」'], ['ui', '우편실장']]],
+  ['엘리베이터 부름 버튼', 'elevator-call', 1, [['interactable', '「엘리베이터 {엘리베이터} 부르기」'], ['board', 'On Interact · 엘리베이터 부르기 · 1층 밖에서만'], ['sound', 'On Interact · 버튼 6m'], ['elevator', '']]],
+  ['엘리베이터 층 버튼', 'elevator-panel', 1, [['interactable', '「층 버튼 누르기」'], ['ui', '층 버튼']]],
+  ['계단실 방화문', 'stair-door', 1, [['interactable', ''], ['toggle', '닫힘/열림 · 열림 12m · 닫힘 14m · 3s 뒤 저절로 (1.4m 떠나 있으면)']]],
+  ['잠긴 문', 'notice-door', 1, [['interactable', '「{행동}」'], ['lock', '늘 잠김 · 덜컹 15m · 「{안내}」 4s']]],
+  ['반송함 (제안)', 'return-bin', 0, [['interactable', '「반송함 살펴보기」'], ['message', 'On Interact · 「반송함 — 주소 불명…」'], ['receiver', '가짜 소포 1'], ['area', 'On Item Received · 층 전체 · 걷는 택배 · 꾀기'], ['clear', 'On Item Received']]],
+  ['비상벨 (제안)', 'alarm-bell', 0, [['interactable', '층마다 한 번'], ['sound', 'On Interact · 삐 40m · 꾐'], ['area', 'On Interact · 층 전체 · 메아리 · 물러남']]],
+  ['로봇 충전 독 (제안)', 'charger', 0, [['interactable', '1.5s 누르고 있기'], ['toggle', '꽂힘 → 뽑힘'], ['area', 'On Close · 층 전체 · 청소 로봇 · 기절'], ['clear', 'On Close']]],
+  ['복도 창문 (제안)', 'window', 0, [['interactable', ''], ['toggle', '열림/닫힘 · 드르륵 8m'], ['clear', 'On Close · 창문 4개 모두 닫힘']]],
+  ['큰 거울 (제안)', 'big-mirror', 0, [['interactable', '2s 누르고 있기'], ['toggle', '드러남 → 덮임'], ['area', 'On Close · 층 전체 · 거울 속 배달부 · 사라짐'], ['clear', 'On Close']]],
+  ['배전함 (제안)', 'fuse-box', 0, [['interactable', ''], ['toggle', '내려감 → 올라감 · 철컥 15m'], ['light', 'On Close · 켜기'], ['area', 'On Close · 층 전체 · 관리비 유령 · 사라짐'], ['clear', 'On Close']]],
+  ['빈 의자', 'chair', 0, [['interactable', ''], ['toggle', '빈 의자/앉음'], ['player', 'On Open · 못 움직임'], ['planned', '앉으면 손님처럼 보임']]],
+  ['코스 종', 'course-bell', 0, [['sound', 'Timer 60s · 띵 30m'], ['planned', '코스 요리가 나온다']]],
+  ['배식구', 'serving-hatch', 0, [['interactable', '「재료 건네기」'], ['receiver', '재료 · 「건넬 재료가 없다.」'], ['planned', '주방장에게 건넴']]],
+  ['세탁기 (집 문)', 'washer', 0, [['interactable', '「세탁기 열기」'], ['receiver', '동전 1 · 「동전을 넣어야 돌아간다.」'], ['toggle', '멈춤 → 도는 중 30s → 열림'], ['sound', 'On Item Received · 웅웅 10m']]],
+  ['대형 건조기', 'dryer', 0, [['interactable', '「건조기 돌리기」'], ['receiver', '빨래 더미 · 「넣을 빨래가 없다.」'], ['sound', 'On Item Received · 웅웅 15m'], ['planned', '빨래 더미를 돌린다']]],
+  ['종탑의 종', 'bell-tower', 0, [['interactable', '2s 누르고 있기 · 층마다 한 번'], ['sound', 'On Interact · 띵 80m · NPC 가 들음'], ['clear', 'On Interact · 날이 밝는다']]],
+  ['영사기', 'projector', 0, [['interactable', '1.5s 누르고 있기'], ['clear', 'On Interact · 필름이 끊긴다']]],
+  ['계산대', 'checkout', 0, [['interactable', '「계산하기」'], ['planned', '주운 것을 계산']]],
+  ['방송실 마이크', 'pa-mic', 0, [['interactable', '「안내 방송하기」'], ['sound', 'On Interact · 딩동댕 60m'], ['planned', '안내 방송']]],
+  ['배수 밸브', 'drain-valve', 0, [['interactable', '3s 누르고 있기'], ['area', 'On Interact · 층 전체 · 물속 그림자 · 사라짐'], ['clear', 'On Interact · 물이 빠진다']]],
+  ['천장 덩굴', 'vines', 0, [['interactable', '2s 누르고 있기'], ['light', 'On Interact · 켜기'], ['clear', 'On Interact · 햇빛이 든다']]],
+  ['차단기', 'breaker', 0, [['interactable', ''], ['light', 'On Interact · 끄기'], ['clear', 'On Interact · 진짜 벽이 드러난다']]],
+  ['대형 환풍기', 'big-fan', 0, [['interactable', ''], ['clear', 'On Interact · 돌풍이 멈춘다']]],
+  ['보일러', 'boiler', 0, [['sound', 'Timer 20s · 치이익 15m'], ['planned', '증기로 통로를 몇 초 막는다 (4m)']]],
+  ['잠기는 문', 'locked-door', 0, [['interactable', '「문 열기」'], ['lock', '잠김 · 덜컹 · 철사 5s · 관리인 10m 안이면 60s 마다 다시 잠금']]],
+];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const byId = Object.fromEntries(COMPS.map(c => [c[0], c]));
+const used = {};
+for (const [nm, id, , parts] of [...ITEMS, ...OBJECTS]) for (const [c] of parts) (used[c] ||= new Set()).add(nm);
+document.getElementById('cnt').textContent = `— ${COMPS.length}종`;
+const cats = document.getElementById('cats');
+for (const [k, [title, color]] of Object.entries(CAT)) {
+  const list = COMPS.filter(c => c[2] === k);
+  const sec = document.createElement('div'); sec.style.setProperty('--c', `var(${color})`);
+  sec.innerHTML = `<h3>${esc(title)}</h3><div class="grid">${list.map(([id, n, , d, props]) => {
+    const u = [...(used[id] || [])];
+    return `<div class="comp"><div class="n">${esc(n)}</div><div class="d">${esc(d)}</div><div class="props">${props.map(p => `<span>${esc(p)}</span>`).join('')}</div><div class="used"><b>${u.length}곳</b> ${esc(u.join(' · '))}</div></div>`;
+  }).join('')}</div>`;
+  cats.append(sec);
+}
+function fill(tid, rows) {
+  document.querySelector(`#${tid} tbody`).innerHTML = rows.map(([nm, id, live, parts]) => `<tr><td class="nm">${esc(nm)}${live ? '<span class="tag">게임에 있음</span>' : ''}<small>${id}</small></td><td>${parts.map(([c, v]) => {
+    const C = byId[c]; return `<span class="pc" style="--c:var(${CAT[C[2]][1]})"><b>${esc(C[1].split(' (')[0])}</b>${v ? ` <i>${esc(v)}</i>` : ''}</span>`;
+  }).join('')}</td></tr>`).join('');
+}
+fill('items', ITEMS); fill('objects', OBJECTS);
+</script>
+</body>
+</html>
