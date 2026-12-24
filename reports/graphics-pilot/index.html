@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「등기 왔습니다!」 새 그래픽 — 전·후 비교</title>
+<style>
+/* VOICE: 짧은 결과 보고. IDEA: 같은 자리 전·후를 끌어서 비교. COLOUR: 작업 현황 페이지와 같은 짙은 남색 + 파랑 강조. LAYOUT: 바뀐 점 → 사진 5쌍 → 높이별 3장 → 속도 → 다음 할 일. */
+:root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8;--accent:#4f8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:34px 0 10px}
+.sub{color:var(--sub);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+nav a,.btn{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);font-size:15px}
+nav a:hover,nav a:focus-visible,.btn:hover,.btn:focus-visible{border-color:var(--accent);outline:none}
+.btn{display:inline-block;border-color:var(--accent);font-weight:600}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tile .k{color:var(--sub);font-size:14px}.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.tile .d{color:var(--sub);font-size:13px}
+figure{margin:0 0 30px}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);pointer-events:none}
+.cmp .bar::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;font-size:12px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tag{position:absolute;top:10px;padding:2px 10px;border-radius:999px;font-size:13px;background:rgba(0,0,0,.62);pointer-events:none}
+.tag.b{left:10px}.tag.a{right:10px}
+figcaption{color:var(--sub);font-size:15px;margin-top:6px}
+figcaption b{color:var(--ink)}
+.one img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#000}
+input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
+.ask{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px}
+.ask p{margin:6px 0}
+.muted{color:var(--sub);font-size:14px}
+</style></head>
+<body><main>
+<nav><a href="../../">게임 목록</a><a href="../../status/">작업 현황</a></nav>
+<h1>「등기 왔습니다!」 새 그래픽 — 전·후 비교</h1>
+<p class="sub">2026-12-09 · 7층·로비를 같은 자리에서 찍었어요. 사진 위를 좌우로 끌면 <b>전</b>(왼쪽)과 <b>후</b>(오른쪽)를 비교할 수 있어요.</p>
+
+<p><a class="btn" href="../../apartment/">게임에서 직접 보기</a> <span class="muted">— 진짜 게임 주소에 넣었어요. 저장도 그대로 이어져요.</span></p>
+
+<h2>바뀐 점</h2>
+<ul>
+<li><b>늘 밤</b> — 창밖은 밤하늘과 불 켜진 남의 집 창문들, 복도는 형광등 빛만. 달빛이 계단실 창으로 조금 들어와요.</li>
+<li><b>빛을 미리 계산해 입힘</b> — 천장 등 빛이 벽·바닥에 번지고, 등과 등 사이·구석은 어둑해요. 게임 중엔 이 계산을 안 해서 가벼워요.</li>
+<li><b>높을수록 낡고 어둡게</b> — 1~14층은 불이 다 켜져 있고, 15층부터 가끔 깜빡, 30층부터는 나간 등이 생기고, 42층 위는 등이 몇 개만 남아 어둑하고 자주 깜빡여요. 정전 층은 비상구 불빛과 손전등뿐.</li>
+<li><b>실제 사진 질감</b> (무료 자료 ambientCG, CC0) — 타일 바닥, 붓 자국 있는 페인트 벽, 텍스 천장, 인조석 벽·바닥, 금속 엘리베이터 문, 계단실 콘크리트.</li>
+<li><b>세월 자국</b> — 벽 아래 때, 바닥 발길 자국, 천장 물 얼룩, 긁힌 자국, 금.</li>
+<li><b>색감</b> — 살짝 빛바랜 색, 옅은 필름 입자. 놀래키는 것 없이 은근히 으스스하게.</li>
+</ul>
+
+<h2>사진</h2>
+<figure>
+  <div class="cmp" data-name="엘리베이터 홀"><img src="img/hall-before.jpg" alt="전: 엘리베이터 홀, 파스텔 벽과 체크무늬 바닥"><img class="after" src="img/hall-after.jpg" alt="후: 엘리베이터 홀, 인조석 벽과 타일 바닥, 텍스 천장"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="엘리베이터 홀 전·후 비교 위치">
+  <figcaption><b>엘리베이터 홀 (7층)</b> — 인조석 벽, 금속 문, 텍스 천장, 등 아래로 번지는 빛.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/corridorN-before.jpg" alt="전: 북쪽 복도"><img class="after" src="img/corridorN-after.jpg" alt="후: 북쪽 복도, 형광등 사이가 어둑한 긴 복도"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="북쪽 복도 전·후 비교 위치">
+  <figcaption><b>북쪽 복도</b> — 등과 등 사이가 살짝 어두워져서 복도가 길고 깊어 보여요.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/corridorW-before.jpg" alt="전: 서쪽 복도"><img class="after" src="img/corridorW-after.jpg" alt="후: 서쪽 복도, 아래쪽 벽의 때와 긁힌 자국"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="서쪽 복도 전·후 비교 위치">
+  <figcaption><b>서쪽 복도</b> — 아래쪽 기름 페인트 벽의 때·긁힘, 바닥 발길 자국.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/passage-before.jpg" alt="전: 가로 통로"><img class="after" src="img/passage-after.jpg" alt="후: 밤의 가로 통로, 게시판과 소화전"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="가로 통로 전·후 비교 위치">
+  <figcaption><b>가운데 가로 통로</b> — 끝 창 밖은 깜깜한 밤. 게시판·소화기·소화전은 다음 판에서 쓸모가 생겨요.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/lobby-before.jpg" alt="전: 1층 로비"><img class="after" src="img/lobby-after.jpg" alt="후: 1층 로비, 반들반들한 인조석 바닥"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="로비 전·후 비교 위치">
+  <figcaption><b>1층 로비</b> — 갈아 낸 인조석 바닥, 따뜻한 불빛. 낮은 층은 사람 사는 느낌을 남겨 뒀어요.</figcaption>
+</figure>
+
+<h2>높이에 따라 (같은 자리, 북쪽 복도)</h2>
+<figure class="one"><img src="img/mid.jpg" alt="33층 복도: 끝 쪽 등이 나가 있다" loading="lazy"><figcaption><b>33층</b> — 군데군데 나간 등, 가끔 깜빡여요.</figcaption></figure>
+<figure class="one"><img src="img/high.jpg" alt="46층 복도: 등이 하나만 켜져 있어 어둑하다" loading="lazy"><figcaption><b>46층</b> — 등이 몇 개만 남았어요. 자주 깜빡여요.</figcaption></figure>
+<figure class="one"><img src="img/dark.jpg" alt="정전 층 복도: 거의 깜깜하다" loading="lazy"><figcaption><b>정전 층</b> — 손전등이 있으면 훨씬 나아요.</figcaption></figure>
+
+<h2>속도</h2>
+<div class="tiles">
+  <div class="tile"><div class="k">초당 화면 수 (이 PC 내장 그래픽)</div><div class="v">55장 <span class="muted">(전 57장)</span></div><div class="d">고해상도 화면 흉내, 같은 둘러보기 경로 · 거의 그대로</div></div>
+  <div class="tile"><div class="k">내려받는 양</div><div class="v">22MB <span class="muted">(전 16MB)</span></div><div class="d">질감 사진·조명 네 벌이 더해짐 · 다음 판에서 더 줄일 예정</div></div>
+</div>
+
+<h2>이어서 하는 것</h2>
+<ul>
+<li>설정 탭 — 화면 스타일(기본 / 비디오테이프 / 픽셀 / 외곽선), 색 줄이기, 필름 노이즈, 밝기, 시야각, 흔들림·깜빡임 줄이기, 마우스, 품질, 음량</li>
+<li>맵 물건 쓰임새 — 문 앞 단서, 인터폰, 소화기, 숨을 곳, 장난감, 미끄럼 주의판, 자판기, 우편함, 게시판 규칙</li>
+<li>층마다 공략법이 다른 특별한 층</li>
+<li>계단실·엘리베이터 안 다듬기, 복도 띠 색 차분하게</li>
+</ul>
+<p class="muted">진행 상황은 <a href="../../status/" style="color:inherit">작업 현황</a>에서 볼 수 있어요.</p>
+</main>
+<script>
+// 끌어서 비교: 사진 위를 누르고 좌우로 움직이면 경계선이 따라온다. 아래 막대(키보드)로도 된다.
+document.querySelectorAll('figure:not(.one)').forEach(fig => {
+  const box = fig.querySelector('.cmp'), range = fig.querySelector('input');
+  const set = p => { p = Math.max(0, Math.min(100, p)); box.style.setProperty('--x', p + '%'); range.value = p; };
+  const at = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let down = false;
+  box.addEventListener('pointerdown', e => { down = true; box.setPointerCapture(e.pointerId); at(e); });
+  box.addEventListener('pointermove', e => { if (down) at(e); });
+  box.addEventListener('pointerup', () => down = false);
+  box.addEventListener('pointercancel', () => down = false);
+  range.addEventListener('input', () => set(+range.value));
+});
+</script>
+</body></html>
