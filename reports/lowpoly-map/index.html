@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「택배 왔습니다!」 맵 배경 단순화 시험 — 메쉬는 단순하게, 질감은 사실적으로</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8;--accent:#e0b45a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:34px 0 10px}
+.sub{color:var(--sub);margin:0 0 20px}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.grid,.grid.two{grid-template-columns:1fr}}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;cursor:zoom-in}
+figcaption{padding:9px 13px;font-size:15px}
+figcaption b{color:var(--accent)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-weight:600}
+dialog{padding:0;border:0;background:#000;max-width:96vw;max-height:96vh}
+dialog img{display:block;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+</style></head>
+<body><main>
+<h1>맵 배경 단순화 시험 — 메쉬는 단순하게, 질감은 사실적으로</h1>
+<p class="sub">2026-12-15 · 일반 층 복도 한 토막(14m)을 로우폴리 캐릭터에 맞춰 <b>메쉬(Mesh)만 단순하게</b> 다시 짓고, <b>사진 질감(Texture)은 그대로</b> 입혔습니다. 단순함을 두 단계로 지어 캐릭터 셋(너구리·시바·곰)을 세워 놓고 찍었습니다. <b>이 시험은 따로 저장한 시험 장면에서 했고, 그 뒤 「단계 1」을 게임에 적용했습니다(바로 아래)</b> — 따로 저장한 시험 장면입니다. 사진을 누르면 크게 보입니다.</p>
+
+<h2>게임에 적용 — 단계 1 (보통)</h2>
+<p class="sub">2026-12-15 · 「단계 1 (보통)」으로 정하셔서 게임 장면(로비 + 일반 층 + 특별 층 구조물)을 그 기준으로 다시 지었습니다. 사진 질감은 되살렸고, 때·얼룩은 뺀 그대로입니다. <b>조명을 다시 구웠고(조명 묶음 4개, 9분 24초), 웹 게임에도 올렸습니다</b> → <a href="https://devsignerr.github.io/ProjectU-web/apartment/">택배 왔습니다!</a></p>
+<div class="box scroll">
+<table>
+<tr><th>게임 장면의 삼각형(Triangle)</th><th>예전</th><th>지금</th><th>비율</th></tr>
+<tr><td><b>장면 전체</b></td><td>527,373</td><td><b>253,410</b></td><td>48%</td></tr>
+<tr><td>일반 층 묶음 (특별 층 구조물 포함)</td><td>446,627</td><td>208,798</td><td>47%</td></tr>
+<tr><td>└ 그중 일반 층만 (지금)</td><td>—</td><td>89,945</td><td></td></tr>
+<tr><td>└ 그중 특별 층 구조물 4종 (지금)</td><td>—</td><td>118,853</td><td></td></tr>
+<tr><td>1층 로비</td><td>44,384</td><td>21,494</td><td>48%</td></tr>
+</table>
+</div>
+<div class="box scroll" style="margin-top:10px">
+<table>
+<tr><th>문 앞 소품 (집마다 하나씩, 12벌)</th><th>예전</th><th>지금</th></tr>
+<tr><td>자전거</td><td>2,962</td><td>1,900</td></tr>
+<tr><td>화분</td><td>2,523</td><td>830</td></tr>
+<tr><td>쓰레기봉투 2개</td><td>2,304</td><td>640</td></tr>
+<tr><td>택배 상자 3개</td><td>1,728</td><td>576</td></tr>
+<tr><td>장화 한 켤레</td><td>1,344</td><td>704</td></tr>
+<tr><td>우산꽂이 + 우산</td><td>1,076</td><td>350</td></tr>
+<tr><td>소화기 · 로비 큰 화분 · 청소 로봇 몸통</td><td>2,494 · 4,068 · 5,374</td><td>640 · 768 · 704</td></tr>
+</table>
+</div>
+<p class="sub" style="margin-top:14px"><b>사진 보는 법</b> — 「예전」은 구운 조명 + 단색 재질(오늘 아침까지의 게임)입니다. 「지금」은 다시 지은 장면에 <b>조명을 구운 뒤</b> 찍었습니다. 둘 다 에디터에서 등을 다 켠 상태로 찍은 것이라, 게임 안 일반 층(어둑한 조명 묶음)은 이보다 어둡습니다. 맨 아래 장화·휠체어 가까이 사진 두 장만 굽기 전 임시 조명으로 찍은 것입니다.</p>
+<div class="grid two">
+<figure><img src="img/game_before_1_north.jpg" alt="예전 북쪽 복도" loading="lazy"><figcaption><b>예전</b> — 일반 층 북쪽 복도 (단색 재질)</figcaption></figure>
+<figure><img src="img/game_baked_1_north.jpg" alt="지금 북쪽 복도" loading="lazy"><figcaption><b>지금</b> — 벽 미장·바닥 타일·천장 판 질감이 돌아옴</figcaption></figure>
+</div>
+<div class="grid two">
+<figure><img src="img/game_before_5_door.jpg" alt="예전 집 문" loading="lazy"><figcaption><b>예전</b> — 집 문 앞</figcaption></figure>
+<figure><img src="img/game_baked_5_door.jpg" alt="지금 집 문" loading="lazy"><figcaption><b>지금</b> — 화분 830 · 장화 704 · 쓰레기봉투 640</figcaption></figure>
+</div>
+<div class="grid two">
+<figure><img src="img/game_before_3_center.jpg" alt="예전 가운데 통로" loading="lazy"><figcaption><b>예전</b> — 가운데 통로</figcaption></figure>
+<figure><img src="img/game_baked_3_center.jpg" alt="지금 가운데 통로" loading="lazy"><figcaption><b>지금</b> — 가운데 통로</figcaption></figure>
+</div>
+<div class="grid two">
+<figure><img src="img/game_before_6_lobby.jpg" alt="예전 로비" loading="lazy"><figcaption><b>예전</b> — 1층 로비 (구운 조명, 어둡게 맞춘 분위기)</figcaption></figure>
+<figure><img src="img/game_baked_6_lobby.jpg" alt="지금 로비" loading="lazy"><figcaption><b>지금</b> — 1층 로비 (구운 조명)</figcaption></figure>
+</div>
+<div class="grid">
+<figure><img src="img/game_baked_8_pipes.jpg" alt="지금 천장 배관" loading="lazy"><figcaption><b>지금</b> — 천장 배관: 10각 → 굵은 관 8각·가는 관 6각, 매단 쇠막대는 3m에 하나</figcaption></figure>
+<figure><img src="img/game_after_c_Boots.jpg" alt="지금 장화" loading="lazy"><figcaption><b>지금</b> — 장화 한 켤레 704개 (294개로는 한 짝이 납작해져서 올림) · 굽기 전 임시 조명</figcaption></figure>
+<figure><img src="img/game_after_c_Wheelchair.jpg" alt="지금 휠체어" loading="lazy"><figcaption><b>지금</b> — 휠체어는 줄이면 조각나서 원래대로 1,792개 · 굽기 전 임시 조명</figcaption></figure>
+</div>
+
+<h2>소품 전체 — 예전(왼쪽) · 단계 1(오른쪽)</h2>
+<p class="sub">게임이 쓰는 받아 온 모델 52종을 한 쌍씩 나란히 놓았습니다. 기준은 「삼각형 한도를 1/4로(128~800개)」이고, 그렇게 줄이면 모양이 무너지는 19종은 무너지지 않는 데까지만 줄였습니다.</p>
+<div class="grid two">
+<figure><img src="img/props_1.jpg" alt="소품 1" loading="lazy"><figcaption>계산대 · 접은 우산 · 고목 A · 고목 B / 고목 C · 고목 D · 마른 풀 · 청소 로봇 / 긴 풀 · 펼친 우산 · 자판기 · 자전거</figcaption></figure>
+<figure><img src="img/props_2.jpg" alt="소품 2" loading="lazy"><figcaption>(로봇 — 보관함으로 빼서 빈 칸) · 미끄럼 주의 표지판 · 꽃병 · 프라이팬 / 놋 냄비 · 철망 등 · 택배 상자 · 케이크 / 선풍기 날개 · 고양이 석상 · 축구공 · 고딕 석상</figcaption></figure>
+<figure><img src="img/props_3.jpg" alt="소품 3" loading="lazy"><figcaption>손수레 · 매다는 등 · 주전자 · 소화기 / 흉상 · 쓰레기통 · 바위 · 형광등 / 벤치 · 나무 의자 · 플라스틱 상자 · 플라스틱 의자</figcaption></figure>
+<figure><img src="img/props_4.jpg" alt="소품 4" loading="lazy"><figcaption>법랑 냄비 · 큰 화분 · 작은 화분 · 줄 달린 전등 / 바위 · 장화 · 고무 오리 · 통조림 / 선반 · 가로등 · 브라운관 TV · 쓰레기봉투</figcaption></figure>
+<figure><img src="img/props_5.jpg" alt="소품 5" loading="lazy"><figcaption>전자레인지 · 벽시계 · 휠체어 · 도마 / 탁자</figcaption></figure>
+</div>
+
+<h2>솔직한 상태</h2>
+<div class="box">
+<ul>
+<li><b>조명을 다시 구웠습니다</b>(조명 묶음 4개, 9분 24초). 위 「지금」 사진이 구운 뒤 모습입니다.</li>
+<li><b>웹 게임에 올렸습니다</b>: <a href="https://devsignerr.github.io/ProjectU-web/apartment/">택배 왔습니다!</a></li>
+<li><b>자동으로 줄일 수 없는 소품 5종은 그대로 뒀습니다</b>: 휠체어 1,792 · 자판기 3,360 · 벽시계 1,174 · 플라스틱 상자 1,000 · 매다는 등 895. 가는 살·격자·앞면 그림이 있는 모델은 자동으로 줄이면 면이 찢어집니다. 더 줄이려면 손으로(Blender) 다시 만들어야 합니다.</li>
+<li><b>특별 층 구조물은 사진으로 확인하지 않았습니다.</b> 같은 기준(원기둥 각 수·소품 한도)이 자동으로 걸렸고, 소품 모양은 위 모아 보기로만 확인했습니다.</li>
+<li><b>주민·괴물 몸은 여전히 비어 있습니다</b>(캐릭터를 보관함으로 뺀 뒤 그대로 — 이번 작업과 상관없음).</li>
+<li><b>브라우저에서 웹 게임을 열어 본 것</b>: 제목 화면 → 새 게임 → 1층 로비, 그리고 보기 모드로 3층 엘리베이터 홀 — 구운 조명과 사진 질감이 정상으로 나옵니다. 그 밖의 곳(복도 전체·특별 층)은 웹에서 보지 않았습니다.</li>
+<li><b>웹 게임에서 엘리베이터·문·우편실 창구가 눌리지 않습니다</b>(맵 작업과 상관없음): 오늘 NPC·오브젝트·아이템 표를 비운 뒤의 빌드라, 표가 다시 채워질 때까지 게임으로는 로비 밖으로 나갈 수 없습니다. 일반 층은 기획 툴의 「🧱 맵 편집」 탭에서 둘러볼 수 있습니다.</li>
+</ul>
+</div>
+
+<h2 style="margin-top:44px">아래는 시험 기록 (2026-12-15, 시험 복도 두 단계)</h2>
+
+<h2>삼각형(Triangle) 수</h2>
+<div class="box scroll">
+<table>
+<tr><th>복도 한 토막 (14m)</th><th>구조 (벽·문·배관 등)</th><th>소품 5종 6개</th><th>합계</th></tr>
+<tr><td>예전 시험 복도 (2026-12-11, 세밀한 메쉬)</td><td>약 12,300</td><td>약 57,500</td><td>69,732</td></tr>
+<tr><td><b>단계 1 — 보통</b></td><td>1,828</td><td>1,981</td><td>3,809</td></tr>
+<tr><td><b>단계 2 — 많이</b></td><td>1,012</td><td>840</td><td>1,852</td></tr>
+<tr><td>참고: 캐릭터 한 명</td><td colspan="3">562 ~ 608 (너구리 562 · 곰 596 · 시바 608)</td></tr>
+</table>
+</div>
+
+<h2>같은 자리 비교 — 예전(세밀) · 단계 1 · 단계 2</h2>
+<p class="sub">예전 사진은 2026-12-11 ProBuilder 시험 복도(잘게 나눈 벽 면 + 정점 색 때 + 모서리 깎기 + 원본 소품)입니다. 그때와 조명·화면 효과 설정이 조금 달라 밝기·색은 정확히 같지 않습니다. 모양만 견줘 주세요.</p>
+<div class="grid">
+<figure><img src="../probuilder/img/pb_1_corridor.jpg" alt="예전 복도" loading="lazy"><figcaption><b>예전</b> — 복도 전체</figcaption></figure>
+<figure><img src="img/lp1_1_corridor.jpg" alt="단계 1 복도" loading="lazy"><figcaption><b>단계 1</b> — 벽 기둥·배관 두 줄은 남김</figcaption></figure>
+<figure><img src="img/lp2_1_corridor.jpg" alt="단계 2 복도" loading="lazy"><figcaption><b>단계 2</b> — 벽 기둥 없음, 굵은 6각 관 하나</figcaption></figure>
+</div>
+<div class="grid">
+<figure><img src="../probuilder/img/pb_2_door.jpg" alt="예전 집 문" loading="lazy"><figcaption><b>예전</b> — 집 문</figcaption></figure>
+<figure><img src="img/lp1_2_door.jpg" alt="단계 1 집 문" loading="lazy"><figcaption><b>단계 1</b> — 문짝 판 두 장·외시경·초인종 단추 남김</figcaption></figure>
+<figure><img src="img/lp2_2_door.jpg" alt="단계 2 집 문" loading="lazy"><figcaption><b>단계 2</b> — 문짝은 판 한 장, 손잡이·도어락·초인종·호수판만</figcaption></figure>
+</div>
+<div class="grid">
+<figure><img src="../probuilder/img/pb_3_window.jpg" alt="예전 창" loading="lazy"><figcaption><b>예전</b> — 복도 끝 창 (이쪽 등이 꺼져 있었음)</figcaption></figure>
+<figure><img src="img/lp1_4_window.jpg" alt="단계 1 창" loading="lazy"><figcaption><b>단계 1</b> — 창살 가로대·라디에이터 날개 6장</figcaption></figure>
+<figure><img src="img/lp2_4_window.jpg" alt="단계 2 창" loading="lazy"><figcaption><b>단계 2</b> — 창살 세로대만·라디에이터 날개 3장</figcaption></figure>
+</div>
+<div class="grid">
+<figure><img src="../probuilder/img/pb_4_fire.jpg" alt="예전 방화문" loading="lazy"><figcaption><b>예전</b> — 방화문</figcaption></figure>
+<figure><img src="img/lp1_5_fire.jpg" alt="단계 1 방화문" loading="lazy"><figcaption><b>단계 1</b> — 밀대 받침·유리 테·발판 남김</figcaption></figure>
+<figure><img src="img/lp2_5_fire.jpg" alt="단계 2 방화문" loading="lazy"><figcaption><b>단계 2</b> — 문짝·밀대·유리만</figcaption></figure>
+</div>
+<div class="grid">
+<figure><img src="../probuilder/img/pb_5_niche.jpg" alt="예전 소화전 홈" loading="lazy"><figcaption><b>예전</b> — 소화전 홈</figcaption></figure>
+<figure><img src="img/lp1_6_niche.jpg" alt="단계 1 소화전 홈" loading="lazy"><figcaption><b>단계 1</b> — 홈 둘레 테 있음, 소화기 319개</figcaption></figure>
+<figure><img src="img/lp2_6_niche.jpg" alt="단계 2 소화전 홈" loading="lazy"><figcaption><b>단계 2</b> — 테 없음, 소화기 192개(각지게)</figcaption></figure>
+</div>
+
+<h2>캐릭터·소품과 같이 — 단계 1 · 단계 2</h2>
+<div class="grid two">
+<figure><img src="img/lp1_3_props.jpg" alt="단계 1 소품" loading="lazy"><figcaption><b>단계 1</b> — 쓰레기봉투 320 · 표지판 128 · 관리실 문 통풍 살 4장</figcaption></figure>
+<figure><img src="img/lp2_3_props.jpg" alt="단계 2 소품" loading="lazy"><figcaption><b>단계 2</b> — 쓰레기봉투 128 · 표지판 64 · 통풍 살 없음(판 한 장)</figcaption></figure>
+</div>
+<div class="grid two">
+<figure><img src="img/lp1_7_boxes.jpg" alt="단계 1 상자" loading="lazy"><figcaption><b>단계 1</b> — 택배 상자 192개씩 (부드러운 음영)</figcaption></figure>
+<figure><img src="img/lp2_7_boxes.jpg" alt="단계 2 상자" loading="lazy"><figcaption><b>단계 2</b> — 택배 상자 64개씩 (면마다 각지게)</figcaption></figure>
+</div>
+
+<h2>무엇을 바꿨나</h2>
+<ul>
+<li><b>공통</b>: 벽·바닥·천장은 문·창 가장자리에서만 나눈 큰 면 몇 장(예전엔 0.25m 칸으로 잘게 나눔). 모서리 깎기(Bevel) 없음. 정점 색 때·얼룩 없음. 사진 질감(색 + 노멀맵)은 예전 게임 재질 값 그대로.</li>
+<li><b>단계 1 — 보통</b>: 작은 부품은 남기고 수만 줄임 — 벽 기둥, 배관 두 줄(8각·6각)과 받침대 4개, 문짝의 돌출 판, 외시경, 통풍 살 4장, 라디에이터 날개 6장. 소품은 Unity가 만든 성긴 단계(Mesh LOD) 128~320개.</li>
+<li><b>단계 2 — 많이</b>: 작은 부품을 뺌 — 벽 기둥 없음, 굵은 6각 관 하나, 문짝은 판 한 장, 날개 3장. 소품은 64~192개에 면마다 각진 음영(Flat Shading).</li>
+</ul>
+
+<h2>솔직한 평가</h2>
+<ul>
+<li>질감이 사실적이면 메쉬를 이만큼 줄여도 복도가 허전해 보이지 않습니다. 멀리서 보면 단계 1과 2는 거의 같고, 차이는 가까이 본 문·소품에서 납니다.</li>
+<li>소품은 <b>자동으로 줄인 것</b>이라 200개 아래에서 모양이 무너지는 것이 있습니다(소화기는 128개에서 납작해져 192개로 올림). 게임에 넣을 때는 Blender에서 로우폴리로 다시 만들고 사진 질감을 입히는 편이 깔끔합니다.</li>
+<li>캐릭터는 단색 + 각진 면인데 배경은 사진 질감이라, <b>캐릭터가 배경에서 또렷하게 떠 보입니다</b>. 의도한 대비로 볼지, 어색하다고 볼지는 사진으로 판단해 주세요.</li>
+<li>시험 장면은 실시간 등 4개 + 달빛뿐이고 조명을 굽지 않았습니다. 게임에 넣고 구우면 더 부드러워집니다.</li>
+</ul>
+
+<h2>정해 주실 것</h2>
+<div class="box">
+<ul>
+<li><b>단순함 정도</b>: <b>단계 1 (보통)로 정하심</b> (2026-12-15) → 게임에 적용함.</li>
+<li><b>때·얼룩</b>: 지금은 뺀 상태입니다. 사실적인 느낌을 더 원하시면 다시 넣을 수 있습니다(면에 겹치는 판이라 삼각형은 조금 늘어남).</li>
+<li><b>소품 만드는 법</b>: Blender에서 로우폴리로 다시 만들기(크레딧 안 듦, 모양이 깔끔함) / 자동으로 줄인 것 그대로(빠름, 모양이 들쭉날쭉).</li>
+</ul>
+</div>
+<p class="sub" style="margin-top:14px">정해지면 일반 층 전체에 적용합니다. 장면을 다시 지어야 해서 구운 조명이 지워지고, 다시 굽는 데 약 11분이 걸립니다(허락받고 진행).</p>
+
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const dlg=document.getElementById('zoom'),big=dlg.querySelector('img');
+document.querySelectorAll('figure img').forEach(i=>i.addEventListener('click',()=>{big.src=i.src;dlg.showModal()}));
+dlg.addEventListener('click',()=>dlg.close());
+</script>
+</main></body></html>

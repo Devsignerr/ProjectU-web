@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「택배 왔습니다!」 그래픽 기준 잡기 — 사람 주민 3명 · 일반 층</title>
+<style>
+/* VOICE: 짧은 결과 보고. IDEA: 같은 자리 전·후를 끌어서 비교. LAYOUT: 바뀐 점 → 복도 3쌍 → 사람 주민 → 숨은 문제 → 장단점 → 다음. */
+:root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8;--accent:#4f8cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px;text-wrap:balance}
+h2{font-size:20px;margin:34px 0 10px}
+.sub{color:var(--sub);margin:0 0 20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+nav a,.btn{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--card);font-size:15px}
+nav a:hover,nav a:focus-visible,.btn:hover,.btn:focus-visible{border-color:var(--accent);outline:none}
+.btn{display:inline-block;border-color:var(--accent);font-weight:600}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tile .k{color:var(--sub);font-size:14px}.tile .v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.tile .d{color:var(--sub);font-size:13px}
+figure{margin:0 0 30px}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.cmp .after{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.6);pointer-events:none}
+.cmp .bar::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;font-size:12px;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tag{position:absolute;top:10px;padding:2px 10px;border-radius:999px;font-size:13px;background:rgba(0,0,0,.62);pointer-events:none}
+.tag.b{left:10px}.tag.a{right:10px}
+figcaption{color:var(--sub);font-size:15px;margin-top:6px}
+figcaption b{color:var(--ink)}
+.one img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block;background:#000}
+input[type=range]{width:100%;margin:8px 0 0;accent-color:var(--accent)}
+.ask{background:var(--card);border:1px solid var(--accent);border-radius:12px;padding:14px 18px;margin-top:30px}
+.ask p{margin:6px 0}
+.muted{color:var(--sub);font-size:14px}
+</style></head>
+<body><main>
+<nav><a href="../../">게임 목록</a><a href="../../status/">작업 현황</a><a href="../graphics-pilot/">지난 그래픽 보고 (12-09)</a></nav>
+<h1>그래픽 기준 잡기 — 사람 주민 3명 · 일반 층</h1>
+<p class="sub">2026-12-11 · 7층 복도를 같은 자리에서 찍었어요. 사진 위를 좌우로 끌면 <b>전</b>(왼쪽)과 <b>후</b>(오른쪽)를 비교할 수 있어요. <b>아직 웹 게임에는 안 올렸어요</b> — 사진은 Unity 편집기에서 찍은 것.</p>
+
+<h2>바뀐 점</h2>
+<ul>
+<li><b>사람 주민 3명 새 모델</b> — Microsoft Rocketbox(MIT 라이선스): 할아버지 · 아주머니 · 젊은 남자. 피부·옷 질감, 요철(노멀맵), 머리카락. 동작은 실제 사람 동작을 녹화한 것(서기·걷기·뛰기·손 흔들기·문 두드리기·두리번).</li>
+<li><b>살짝 기괴하게</b> — 눈이 배달부를 따라오고, 한쪽 눈이 늦게 깜빡여요. 빤히 쳐다보는 동안 몇 초에 걸쳐 웃음이 지나치게 넓어지고 눈은 커지고 눈썹은 처져요.</li>
+<li><b>질감</b> — 바닥 타일·벽 칠·천장·문 철판에 반들거림 지도와 구석 그늘을 넣었어요. 타일 면은 반들, 줄눈은 무광. 벽 요철이 보이고 문은 긁힌 철판.</li>
+<li><b>조명</b> — 오래된 형광등처럼 푸르스름한 흰빛, 등 아래만 밝고 사이는 어둑. 구석 그늘을 진하게 구웠어요.</li>
+<li><b>화면 효과</b> — 영화 같은 톤, 빛바랜 색, 등 둘레 번짐, 가장자리 어둡게, 필름 입자, 가장자리 색 번짐. 복도 끝이 어둠에 묻혀요.</li>
+<li><b>세월 자국 더</b> — 천장 물자국, 벽 위 모서리 곰팡이, 흘러내린 물때, 긁힘이 두 배쯤.</li>
+</ul>
+
+<h2>복도 (7층)</h2>
+<figure>
+  <div class="cmp"><img src="img/corr1-before.jpg" alt="전: 밝고 평평한 복도"><img class="after" src="img/corr1-after.jpg" alt="후: 형광등 아래만 밝고 사이가 어둑한 복도"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="복도 1 전·후 비교 위치">
+  <figcaption><b>긴 복도</b> — 등과 등 사이가 어두워져 복도가 깊어 보여요. 손전등이 쓸모 있어져요.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/corr2-before.jpg" alt="전: 매끈한 벽"><img class="after" src="img/corr2-after.jpg" alt="후: 요철과 얼룩이 보이는 벽"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="벽 전·후 비교 위치">
+  <figcaption><b>벽 가까이</b> — 칠 요철, 바랜 층 색 띠(주황 → 갈색), 아래 벽의 때.</figcaption>
+</figure>
+<figure>
+  <div class="cmp"><img src="img/corr3-before.jpg" alt="전: 가로 복도"><img class="after" src="img/corr3-after.jpg" alt="후: 창으로 달빛이 들어오는 어두운 가로 복도"><span class="tag b">전</span><span class="tag a">후</span><span class="bar"></span></div>
+  <input type="range" min="0" max="100" value="50" aria-label="가로 복도 전·후 비교 위치">
+  <figcaption><b>가로 복도</b> — 창으로 들어온 달빛이 바닥에 떨어져요.</figcaption>
+</figure>
+<p class="muted">‘전’ 사진은 조명을 굽기 전 상태라 지금 웹 게임보다 밝고 평평해요. 지금 웹 게임의 모습은 <a href="../graphics-pilot/" style="color:inherit">지난 보고</a>의 ‘후’ 사진에 가까워요.</p>
+
+<h2>사람 주민</h2>
+<figure class="one"><img src="img/residents-old.jpg" alt="예전 주민: 만화 같은 로우폴리 사람과 괴물" loading="lazy"><figcaption><b>예전</b> — 로우폴리 사람(가운데)과 괴물 주민.</figcaption></figure>
+<figure class="one"><img src="img/residents-new.jpg" alt="새 사람 주민 셋이 어둑한 복도에 서 있다" loading="lazy"><figcaption><b>새 사람 주민</b> — 복도에 선 세 사람.</figcaption></figure>
+<figure class="one"><img src="img/faces.jpg" alt="젊은 남자, 할아버지, 아주머니가 가까이 서 있다" loading="lazy"><figcaption><b>가까이</b> — 젊은 남자 · 할아버지 · 아주머니 (평소 표정).</figcaption></figure>
+<figure class="one"><img src="img/stare.jpg" alt="할아버지가 눈을 크게 뜨고 일그러진 웃음으로 쳐다본다" loading="lazy"><figcaption><b>빤히 쳐다볼 때</b> — 몇 초에 걸쳐 이 표정이 돼요.</figcaption></figure>
+
+<h2>같이 고친 숨은 문제 2개</h2>
+<ul>
+<li><b>화면 효과가 처음부터 꺼져 있었어요</b> — 렌더러 설정 한 칸이 비어 있어서, 그동안 넣은 색감·필름 입자·비네트가 게임에 한 번도 안 나왔어요. 이제 켜져요.</li>
+<li><b>일반 층이 미리 구운 빛을 못 받고 있었어요</b> (12-10 층 모습 기능 뒤로) — 그래서 빛이 뭉개지고 파랗게 얼룩졌어요. 고쳐서 다시 구웠어요.</li>
+</ul>
+
+<h2>장점과 단점</h2>
+<ul>
+<li><b>장점</b> — 사람이 진짜 사람처럼 보여서 ‘이상한 행동’이 훨씬 무서워요. 어두운 복도가 손전등·소리 단서와 잘 맞아요.</li>
+<li><b>단점</b> — 괴물 주민(털뭉치·끈적이·문어)·유령·비둘기는 아직 예전 모습이라 같이 두면 어색해요. 내려받는 양이 늘고(주민 질감 15장), 화면 효과만큼 웹이 조금 느려질 수 있어요(아직 안 재 봄). 너무 어둡다 싶으면 노출 하나로 맞출 수 있어요.</li>
+</ul>
+
+<h2>다음</h2>
+<ul>
+<li>이 느낌이 괜찮으면: 웹에 올려서 직접 걸어 보기 (“배포해줘”)</li>
+<li>괴물 주민·유령·비둘기 등도 같은 기준으로 바꿀지 정하기</li>
+<li>문·소품도 받아 온 모델로, 다른 층(로비·계단실·엘리베이터)도 같은 기준으로</li>
+</ul>
+<p class="muted">자료 출처: <a href="../../credits.html" style="color:inherit">출처 페이지</a></p>
+</main>
+<script>
+// 끌어서 비교: 사진 위를 누르고 좌우로 움직이면 경계선이 따라온다. 아래 막대(키보드)로도 된다.
+document.querySelectorAll('figure:not(.one)').forEach(fig => {
+  const box = fig.querySelector('.cmp'), range = fig.querySelector('input');
+  const set = p => { p = Math.max(0, Math.min(100, p)); box.style.setProperty('--x', p + '%'); range.value = p; };
+  const at = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+  let down = false;
+  box.addEventListener('pointerdown', e => { down = true; box.setPointerCapture(e.pointerId); at(e); });
+  box.addEventListener('pointermove', e => { if (down) at(e); });
+  box.addEventListener('pointerup', () => down = false);
+  box.addEventListener('pointercancel', () => down = false);
+  range.addEventListener('input', () => set(+range.value));
+});
+</script>
+</body></html>

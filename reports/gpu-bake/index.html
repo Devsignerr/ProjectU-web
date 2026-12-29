@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>「택배 왔습니다!」 조명 굽기 CPU vs GPU</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1116;--card:#151a22;--line:#232a35;--ink:#e8ecf2;--sub:#9aa6b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:18px;margin:28px 0 8px}
+.sub{color:var(--sub)}
+table{border-collapse:collapse;margin:12px 0}td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+img{width:100%;display:block}figcaption{padding:6px 10px;color:var(--sub);font-size:14px}
+@media(max-width:640px){.pair{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>조명 굽기 CPU vs GPU (GTX 950M)</h1>
+<p class="sub">2026-12-17 · 같은 장면·같은 품질 설정(quick 아님: 간접광 샘플 192, 튕김 3번, AO, OpenImage 노이즈 제거) · 조명 묶음 4개(Lit·Flick·Dim·Dark) 모두</p>
+<table><tr><th></th><th>CPU</th><th>GPU</th></tr>
+<tr><td>걸린 시간</td><td>12분 13초</td><td>3분 51초 (약 3.2배 빠름)</td></tr>
+<tr><td>라이트맵 · Light Probe</td><td>2장 · 1,136개</td><td>2장 · 1,136개 (배치 같음)</td></tr>
+<tr><td>화면 차이 (12자리 평균)</td><td colspan="2">로비·일반 층은 GPU 가 3~8% 밝음, 화소당 평균 차이 2~5 / 255 · 계단실은 차이 없음</td></tr></table>
+<p class="sub">사진은 에디터에서 Lit 묶음으로 찍었다(게임의 일반 층은 Dim 묶음). 왼쪽 CPU, 오른쪽 GPU.</p>
+<h2>로비 — 엘리베이터 앞</h2><div class="pair"><figure><img src="img/cpu_Level0_Lobby_0.png" alt="CPU 굽기 로비 — 엘리베이터 앞"><figcaption>CPU (12분 13초)</figcaption></figure><figure><img src="img/gpu_Level0_Lobby_0.png" alt="GPU 굽기 로비 — 엘리베이터 앞"><figcaption>GPU (3분 51초)</figcaption></figure></div>
+<h2>로비 — 복도 쪽</h2><div class="pair"><figure><img src="img/cpu_Level0_Lobby_90.png" alt="CPU 굽기 로비 — 복도 쪽"><figcaption>CPU (12분 13초)</figcaption></figure><figure><img src="img/gpu_Level0_Lobby_90.png" alt="GPU 굽기 로비 — 복도 쪽"><figcaption>GPU (3분 51초)</figcaption></figure></div>
+<h2>일반 층 1</h2><div class="pair"><figure><img src="img/cpu_Level1_Floor_0.png" alt="CPU 굽기 일반 층 1"><figcaption>CPU (12분 13초)</figcaption></figure><figure><img src="img/gpu_Level1_Floor_0.png" alt="GPU 굽기 일반 층 1"><figcaption>GPU (3분 51초)</figcaption></figure></div>
+<h2>일반 층 2</h2><div class="pair"><figure><img src="img/cpu_Level1_Floor_270.png" alt="CPU 굽기 일반 층 2"><figcaption>CPU (12분 13초)</figcaption></figure><figure><img src="img/gpu_Level1_Floor_270.png" alt="GPU 굽기 일반 층 2"><figcaption>GPU (3분 51초)</figcaption></figure></div>
+</main></body></html>

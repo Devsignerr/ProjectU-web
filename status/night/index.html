@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>택배 왔습니다! · 야간 복도 비교</title>
+<style>
+*{box-sizing:border-box}body{color:#eaf1e9;background:#091315;margin:0 auto;padding:5vh 4vw 8vh;max-width:1200px;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
+h1,h2,p{margin:0}h1{font-size:clamp(27px,4vw,42px);letter-spacing:-.05em}h2{margin-top:2em;font-size:23px}
+small,a{color:#a8f2cc}p{color:#b5c9c2;margin:.4em 0 1em}
+figure{margin:0;position:relative;--split:50%}img{display:block;width:100%;height:auto}
+figure img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+i{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#a8f2cc;pointer-events:none}
+i:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#091315;background:#a8f2cc;border-radius:50%;font:700 23px/40px system-ui;text-align:center;width:40px}
+input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:2px solid #a8f2cc}
+nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}button{color:#d4eee0;border:1px solid #44645c;background:transparent;padding:10px 15px;font:inherit;cursor:pointer}button:hover,button[aria-pressed=true]{background:#a8f2cc;color:#091315}
+footer{margin-top:3em}
+</style>
+<small>택배 왔습니다! &nbsp; / &nbsp; 2026.12.16 &nbsp; / &nbsp; Unity 에디터 캡처</small>
+<h1>같은 복도, 두 가지 후처리</h1>
+<p>가운데 선을 좌우로 옮겨 보세요. 왼쪽은 기본, 오른쪽은 야간 복도입니다. 실제 조명과 카메라 위치는 같습니다.</p>
+<figure>
+<img src="baseFull.png" alt="기본 후처리로 본 1층 복도" width="1101" height="506">
+<img src="nightFull.png" alt="야간 복도 셰이더를 적용한 1층 복도" width="1101" height="506">
+<i aria-hidden="true"></i><input aria-label="기본 화면의 비율" type="range" min="0" max="100" value="50">
+</figure>
+<nav><button value="100">기본</button><button value="50">나란히 비교</button><button value="0">야간 복도</button></nav>
+<h2>환경설정</h2>
+<p>후처리 탭에서 프리셋을 고르고 조절합니다. 밝기와 대비, 채도, 시야각은 공용 화면 탭에 있습니다.</p>
+<img src="night2.png" alt="형광등 색감과 그림자 농도 등을 조절하는 환경설정" loading="lazy">
+<h2>타이틀</h2>
+<p>첫 화면에는 복도 그림을 사용하고 환경설정을 열면 게임 속 로비가 보입니다.</p>
+<img src="cover.png" alt="야간 복도에 택배가 놓인 타이틀 화면" loading="lazy">
+<footer><a href="../">작업 현황으로 돌아가기</a></footer>
+<script>
+const slider=document.querySelector('input'), buttons=document.querySelectorAll('button');
+function show(value){
+  slider.value=value;
+  slider.parentNode.style.setProperty('--split',value+'%');
+  document.querySelector('i').hidden=value==0||value==100;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.value===slider.value));
+}
+slider.oninput=()=>show(slider.value);
+buttons.forEach(b=>b.onclick=()=>show(b.value));
+show(slider.value);
+</script></html>
