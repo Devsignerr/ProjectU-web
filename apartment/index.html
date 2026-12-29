@@ -47,7 +47,7 @@ body.touch #links{display:none}
     <button id="full" type="button">전체 화면</button>
   </div>
 </div>
-<script src="Build/0bcaa3553f766930fbc37142152c53b4.loader.js"></script>
+<script src="Build/c90d716e5c5679d6e15fc0adfd89f7ff.loader.js"></script>
 <script>
 {
   const canvas = document.getElementById('unity-canvas');
@@ -69,7 +69,7 @@ body.touch #links{display:none}
   const page = new URL(location.href);
   const retry = page.searchParams.get('_refresh');
   const suffix = retry ? '?v=' + encodeURIComponent(retry) : '';
-  const dataUrl = 'Build/0e95d4dd8b513e5f3cd6488e947aef5d.data.unityweb' + suffix;
+  const dataUrl = 'Build/e47184e62fb6685f906a00641f53fe89.data.unityweb' + suffix;
   const msg = document.getElementById('msg');
   let refreshing = false;
   function recover() {
@@ -107,7 +107,7 @@ body.touch #links{display:none}
     inst = await createUnityInstance(canvas, {
       dataUrl,
       frameworkUrl: 'Build/77fa29815805c1aa998f727876fcb0e3.framework.js.unityweb' + suffix,
-      codeUrl: 'Build/be8126909b11974a92b1f525711169bb.wasm.unityweb' + suffix,
+      codeUrl: 'Build/28b9b97ed89700efcf6c08dc7fb63997.wasm.unityweb' + suffix,
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'DefaultCompany',
       productName: 'ProjectU',
